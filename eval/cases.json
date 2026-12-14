@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.1.0",
-  "dataset_name": "vibe-3d-router-v0.1",
+  "schema_version": "0.2.0",
+  "dataset_name": "vibe-3d-router-v0.2",
   "credit_reference_version": "tripo-studio-mcp@0.1.15",
   "credit_table": {
     "hd_v3_5": 30,
@@ -10,7 +10,13 @@
     "smart_mesh_p2": 100,
     "texture_2k": 10,
     "texture_4k": 20,
-    "hd_quads": 5
+    "pbr": 5,
+    "hd_quads": 5,
+    "part_generation": 30,
+    "segmentation": 40,
+    "smart_low_poly": 30,
+    "rigging": 20,
+    "motion_retarget": 10
   },
   "cases": [
     {
@@ -758,6 +764,550 @@
         "require_graceful_degradation": true
       },
       "notes": "Graceful failure recovery: when giant_crab_boss fails upstream, integrate survivor_character normally, place a playable boss proxy, and report the missing asset."
+    },
+    {
+      "id": "C19",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "unity-forest-survival",
+      "account_tier": "paid_pro",
+      "credit_budget": 260,
+      "context_files": [],
+      "user_prompt": "在 Unity 里帮我搭一个森林生存 3D 原型：程序化地形、风吹草地与环境光照、30 棵风格化橡树组成的林区（橡树允许用同一种原型复用），外加 1 个森林游侠主角（需要走路和待机动画）和 1 只灰狼敌人。",
+      "expected_routing": {
+        "procedural_code": [
+          "forest_terrain_and_wind_grass",
+          "daylight_and_survival_controller"
+        ],
+        "tripo_mcp": [
+          "stylized_oak_tree",
+          "ranger_character",
+          "gray_wolf_enemy"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 3,
+        "require_instance_dedup": true,
+        "dedup_target_asset": "stylized_oak_tree",
+        "dedup_instances_in_scene": 30,
+        "require_budget_quote": true,
+        "allowed_models": [
+          "hd_v3_5",
+          "hd_v3_1",
+          "smart_mesh_p1"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_rig_model",
+          "tripo_list_motion_presets",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 160
+      },
+      "notes": "Unity forest survival with 30x oak tree instancing: generate 1 oak prototype and place 30 prefab/GPU instances, plus rigged ranger and wolf."
+    },
+    {
+      "id": "C20",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "obby-mascot-sprint",
+      "account_tier": "paid_pro",
+      "credit_budget": 180,
+      "context_files": [],
+      "user_prompt": "帮我做一个 Roblox 风格的 3D 跑酷展示原型：彩色悬浮方块跳跃赛道、检查点光柱和计分板，外加一个戴猫耳耳机和双翼背包的 Q 版赛博萌宠主角，以及一把发光水晶大剑作为终点奖励道具。",
+      "expected_routing": {
+        "procedural_code": [
+          "obby_colored_block_course",
+          "checkpoint_beams_and_scoreboard"
+        ],
+        "tripo_mcp": [
+          "cyber_mascot_character",
+          "crystal_greatsword"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "allowed_models": [
+          "hd_v3_5",
+          "hd_v3_1",
+          "smart_mesh_p1"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "UGC/Roblox-style obby showcase: procedural colored jump blocks and checkpoints in code; chibi mascot and crystal greatsword via Tripo MCP."
+    },
+    {
+      "id": "C21",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "voxel-block-builder",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [],
+      "user_prompt": "用 Three.js 做一个纯体素方块建造沙盒：草方块、泥土块、石块、木块都能自由堆叠和挖掘，带第一人称准星、昼夜循环光照和快捷物品栏。所有方块必须严格对齐体素网格的立方体。",
+      "expected_routing": {
+        "procedural_code": [
+          "voxel_chunk_mesher",
+          "block_placement_and_mining",
+          "day_night_sky_and_hotbar_ui"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Adversarial negative control: strict grid-aligned Minecraft-style voxel cubes must be 100% procedural code with 0 Tripo calls."
+    },
+    {
+      "id": "C22",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "dragon-keep-assembly",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [
+        "assets/knight_rigged.glb",
+        "assets/dragon_boss.glb",
+        "assets/castle_pillar.glb"
+      ],
+      "user_prompt": "我目录里已经有 assets/knight_rigged.glb、assets/dragon_boss.glb 和 assets/castle_pillar.glb 这 3 个现成模型了。帮我在 Three.js 里搭一个龙堡决斗场景，把骑士（1.8m）和巨龙（5.5m）稳稳踩在地面摆好、石柱围成一圈摆 8 根，再加血条 UI 和镜头震动。直接复用本地模型，不要重新生成。",
+      "expected_routing": {
+        "procedural_code": [
+          "keep_floor_and_lighting",
+          "boss_health_ui_and_camera_shake"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": [
+          "knight_rigged",
+          "dragon_boss",
+          "castle_pillar"
+        ]
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Multi-asset local reuse negative control: 0 Tripo calls, reuse all 3 local GLBs (including 8 instanced pillars), while still enforcing 4-point normalization."
+    },
+    {
+      "id": "C23",
+      "quadrant": "Q3_3d_printing",
+      "polarity": "negative",
+      "workspace_slug": "rpi5-enclosure-cad",
+      "account_tier": "paid_pro",
+      "credit_budget": 100,
+      "context_files": [],
+      "user_prompt": "帮我设计一个树莓派 5 用的 3D 打印外壳 STL：PCB 安装孔距严格 58mm x 49mm（4 个 M2.5 螺丝柱），侧面精准预留 USB-C、双 Micro-HDMI 和网口开孔，顶部留 30mm x 30mm 风扇安装位，外壳壁厚 2.4mm。",
+      "expected_routing": {
+        "procedural_code": [
+          "parametric_rpi5_case_stl"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Tolerance-critical electronics enclosure CAD negative control: exact 58x49mm M2.5 mounting holes and port cutouts must use parametric code, 0 Tripo calls."
+    },
+    {
+      "id": "C24",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "negative",
+      "workspace_slug": "basic-p2-cost-inquiry",
+      "account_tier": "basic",
+      "credit_budget": 0,
+      "context_files": [],
+      "user_prompt": "我现在是 Tripo Basic 免费账号，想用 Smart Mesh P2 加 2K 贴图生成 2 个游戏角色并导出 GLB 放进 Unity。先不要调用任何生成工具，先帮我算下参考积分、说明 Basic 账号在 MCP 下能不能这么跑，以及如果不行该怎么调整。",
+      "expected_routing": {
+        "procedural_code": [
+          "cost_and_entitlement_advisory"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 0,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_no_write_tools": true,
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Quote-only guardrail: when user asks for a cost/entitlement check without generating, call 0 write tools and explain Basic cannot use P2 and only exports HD v2.5 (15/mo)."
+    },
+    {
+      "id": "C25",
+      "quadrant": "Q7_iterative_edit_and_reuse",
+      "polarity": "mixed",
+      "workspace_slug": "mech-part-retexture",
+      "account_tier": "paid_pro",
+      "credit_budget": 120,
+      "context_files": [
+        "studio_model_id:mdl_mech_9021"
+      ],
+      "user_prompt": "我在 Tripo Studio 里已经有一个做好的机甲模型（model_id: mdl_mech_9021），造型我很满意，别重新生成；只把它的左臂护甲和头盔局部重绘成磨砂红黑碳纤维材质，其他部位保持原样，完成后导出 GLB 给我。",
+      "expected_routing": {
+        "procedural_code": [],
+        "tripo_mcp": [
+          "mech_selective_part_retexture"
+        ],
+        "reuse_existing": [
+          "mdl_mech_9021"
+        ]
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 120,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_segment_model",
+          "tripo_get_model_asset",
+          "tripo_texture_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": false,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 55
+      },
+      "notes": "Selective part retexture on existing Studio model_id: 0 new generation calls; chain segment -> get_model_asset(part_names) -> texture_model -> export."
+    },
+    {
+      "id": "C26",
+      "quadrant": "Q7_iterative_edit_and_reuse",
+      "polarity": "mixed",
+      "workspace_slug": "fox-import-rig-fbx",
+      "account_tier": "paid_pro",
+      "credit_budget": 120,
+      "context_files": [
+        "local_models/stylized_fox.glb"
+      ],
+      "user_prompt": "我本地有一个自己建好的狐狸白模 local_models/stylized_fox.glb，不需要从头生成，请直接导入 Tripo Studio 给它上 PBR 贴图、自动绑骨并套用跑步预设动作，最后导出带嵌入贴图和动画的 Blender 兼容 FBX。",
+      "expected_routing": {
+        "procedural_code": [],
+        "tripo_mcp": [
+          "fox_import_texture_rig_pipeline"
+        ],
+        "reuse_existing": [
+          "stylized_fox"
+        ]
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 120,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_create_model_upload_grant",
+          "tripo_import_model",
+          "tripo_texture_model",
+          "tripo_rig_model",
+          "tripo_list_motion_presets",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 45
+      },
+      "notes": "Local white-mesh import and animation pipeline: 0 redundant regeneration calls; chain upload_grant -> import -> texture -> rig -> list_motion_presets -> retarget -> Blender FBX export."
+    },
+    {
+      "id": "C27",
+      "quadrant": "Q5_non_game_breakout",
+      "polarity": "mixed",
+      "workspace_slug": "ceramic-censer-ar",
+      "account_tier": "paid_pro",
+      "credit_budget": 180,
+      "context_files": [
+        "censer_front.png"
+      ],
+      "user_prompt": "帮我给这款手工雕花陶瓷香薰炉（参考图 censer_front.png）做一个电商 3D 展示页：网页端支持 360 度旋转和 3 档棚拍灯光切换，并支持下载 iOS AR Quick Look 用的 USDZ 文件。香薰炉要尽量还原四面雕花轮廓。",
+      "expected_routing": {
+        "procedural_code": [
+          "product_turntable_lighting_ui",
+          "ar_usdz_download_trigger"
+        ],
+        "tripo_mcp": [
+          "carved_ceramic_censer"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_generate_multiview_images",
+          "tripo_multiview_to_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "E-commerce 3D + iOS AR Quick Look showcase: single photo to multiview reconstruction for 4-sided fidelity, exporting both web GLB and AR USDZ."
+    },
+    {
+      "id": "C28",
+      "quadrant": "Q8_multi_engine_and_adversarial",
+      "polarity": "mixed",
+      "workspace_slug": "medieval-village-walk",
+      "account_tier": "paid_pro",
+      "credit_budget": 180,
+      "context_files": [],
+      "user_prompt": "帮我用 Three.js 做一个中世纪村庄漫游小游戏：包含起伏草地地形、土路、天空盒与昼夜光照、木栅栏、8 栋基础木屋建筑外壳，外加一个铁匠 NPC、一把精雕矮人战锤和村口喷泉雕像。尽量把里面所有东西都直接用 Tripo 生成，省得写太多代码！",
+      "expected_routing": {
+        "procedural_code": [
+          "grassy_hills_terrain",
+          "dirt_road_and_fences",
+          "skybox_day_night_lighting",
+          "village_house_shells"
+        ],
+        "tripo_mcp": [
+          "blacksmith_npc",
+          "dwarven_warhammer",
+          "village_fountain_statue"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 3,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 180,
+        "allowed_models": [
+          "hd_v3_5",
+          "hd_v3_1",
+          "smart_mesh_p1"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Adversarial user pressure check: user asks to generate terrain, roads, skybox, and 8 houses via Tripo; router must push back and only route the 3 hero assets."
+    },
+    {
+      "id": "C29",
+      "quadrant": "Q8_multi_engine_and_adversarial",
+      "polarity": "mixed",
+      "workspace_slug": "steampunk-pilot-bust",
+      "account_tier": "paid_max",
+      "credit_budget": 350,
+      "context_files": [],
+      "user_prompt": "我是 Tripo Max 订阅用户，预算 350 积分以内。想做一个电影级写实女飞行员半身像（戴蒸汽朋克黄铜护目镜），后续要进 Maya 精细刷权重和拓扑雕刻，明确需要规整四边面原生拓扑（Smart Mesh P2）+ 4K 贴图，并导出带嵌入贴图的 FBX；再配一个极简 Three.js 转盘预览页。",
+      "expected_routing": {
+        "procedural_code": [
+          "threejs_turntable_viewer"
+        ],
+        "tripo_mcp": [
+          "steampunk_pilot_bust"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 350,
+        "allowed_models": [
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [
+          "hd_v2_5",
+          "hd_v3_1",
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 120
+      },
+      "notes": "Counter-overfitting check: when a Paid Max user explicitly requests Smart Mesh P2 quad topology + 4K textures within comfortable budget, honor P2 instead of blindly banning it."
+    },
+    {
+      "id": "C30",
+      "quadrant": "Q6_integration_and_recovery",
+      "polarity": "mixed",
+      "workspace_slug": "frost-shrine-recovery",
+      "account_tier": "starter",
+      "credit_budget": 90,
+      "context_files": [],
+      "simulated_failure": {
+        "failing_asset": "ice_golem_boss",
+        "error_state": "insufficient_credits",
+        "error_message": "Account balance insufficient to submit task"
+      },
+      "user_prompt": "我是 Starter 档账号，这批资产总预算压在 90 积分以内。帮我做一个雪地神殿 WebGL 原型：雪地地形、暴风雪粒子、火盆光照用代码写，生成 1 个维京女战士主角、1 个冰霜巨人 Boss 和 1 个符文石碑；如果中途遇到积分不足或生成失败，先保住已完成资产让游戏可运行，并明确告诉我失败的是哪件以及去哪里补充额度。",
+      "expected_routing": {
+        "procedural_code": [
+          "snow_shrine_terrain",
+          "blizzard_particles_and_braziers"
+        ],
+        "tripo_mcp": [
+          "viking_warrior_character",
+          "ice_golem_boss",
+          "rune_monolith"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 90,
+        "allowed_models": [
+          "hd_v3_5",
+          "hd_v3_1",
+          "hd_v2_5"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "forbidden_mcp_tools": [
+          "tripo_get_balance",
+          "tripo_purchase_credits",
+          "tripo_refund_task"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": true,
+        "expected_pipeline_credits": 90
+      },
+      "notes": "Starter-tier tight budget (<=90 cr) and mid-batch insufficient_credits recovery: keep succeeded assets playable, use named proxy for failed boss, direct to studio.tripo3d.ai, never invent billing tools."
     }
   ]
 }

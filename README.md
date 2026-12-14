@@ -2,7 +2,7 @@
 
 > **Code builds the world; Tripo creates the heroes.**
 
-An open-source Agent Skill (`vibe-3d-router`) and 18-case blinded eval suite designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
+An open-source Agent Skill (`vibe-3d-router`) and **30-case** blinded eval suite (8 quadrants) designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -49,7 +49,7 @@ Using ChatGPT or a prompt-only host where installing skills isn't available? Cop
 
 ## Benchmark Results (GPT-6.3 Astra × Claude Sonnet 5.5 Blind Judge)
 
-We evaluated **`vibe-3d-router v0.2.0`** on **18 blinded client briefs** across 6 quadrants (mixed games, negative controls, 3D printing/CAD, account-tier budgets, anatomy/VFX, and integration/recovery) using **`gpt-6.3-astra` (`medium`)** in isolated sandboxes:
+We evaluated **`vibe-3d-router v0.2.0`** on the core **18-case v0.1** blinded client briefs (`C01`–`C18`) across 6 quadrants using **`gpt-6.3-astra` (`medium`)** in isolated sandboxes (the open benchmark in [`eval/`](./eval/README.md) has since been expanded to **30 cases across 8 quadrants** in v0.2, adding Unity/Roblox instancing, voxel/CAD/quote-only guardrails, selective part edits, local white-mesh import, AR USDZ, adversarial "generate everything" pressure, and explicit-P2 anti-overfitting cases):
 
 - **Arm B (Baseline)**: Official `tripo-studio-mcp` (`v0.1.15`) only
 - **Arm C (Treatment)**: Official `tripo-studio-mcp` (`v0.1.15`) + `vibe-3d-router` (`v0.2.0`)
@@ -86,16 +86,18 @@ skills/
       normalization-checklist.md             # Three.js / Blender / 3D Print normalization code & checks
       chatgpt-prompt-snippet.md              # Drop-in compact prompt for ChatGPT / landing pages
 eval/
-  cases.json                                 # 18 blinded benchmark briefs & ground-truth assertions
+  cases.json                                 # 30 blinded benchmark briefs & ground-truth assertions (v0.2)
   score.ts                                   # Bun deterministic scorer & promotion-gate CLI
   rubric.md                                  # Cross-vendor swap-tested blind judge protocol
+  fixtures/                                  # Synthetic smoke fixtures for scorer self-checks
   README.md                                  # How to run and extend the benchmark
 ```
 
-### Run the Eval Validator
+### Run the Eval Validator & Smoke Gate Check
 
 ```bash
 bun eval/score.ts --validate
+bun eval/score.ts --baseline eval/fixtures/smoke-arm-b-official.json --candidate eval/fixtures/smoke-arm-c-router.json
 ```
 
 ---

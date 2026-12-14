@@ -2,7 +2,7 @@
 
 > **Code builds the world; Tripo creates the heroes.（代码写世界，Tripo 造万物）**
 
-面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及 18 题盲评评测集，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
+面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及 **30 题（8 象限）** 盲评评测集，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -35,7 +35,7 @@ npx skills add TripoGrowthLab/vibe-3d-router
 
 ## 真实盲评数据（GPT-6.3 Astra × Claude Sonnet 5.5）
 
-在 18 个严格盲化的真实项目上（覆盖混合游戏、负对照防过触发、3D 打印/CAD、账号档位控费、医学爆炸图/VFX、归一化与故障恢复），用真身 **`gpt-6.3-astra`（`medium`）** 对比：
+在核心 **18 题 v0.1** 严格盲化项目（`C01`–`C18`）上，用真身 **`gpt-6.3-astra`（`medium`）** 实测对比（现已扩充至 **30 题 v0.2 / 8 象限**，新增 Unity 30x 植被实例化、Roblox 跑酷、体素/树莓派 CAD/询价禁写负对照、Studio 局部重绘、本地白模导入绑骨、电商 AR USDZ、对抗全量生成诱导、显式 P2 反过拟合与 Starter 积分不足恢复，详见 [`eval/README.md`](./eval/README.md)）：
 
 - **Arm B（基线）**：仅安装官方 `tripo-studio-mcp`（`v0.1.15`）
 - **Arm C（处理组）**：官方 `tripo-studio-mcp`（`v0.1.15`）+ `vibe-3d-router`（`v0.2.0`）
@@ -58,6 +58,7 @@ npx skills add TripoGrowthLab/vibe-3d-router
 
 ```bash
 bun eval/score.ts --validate
+bun eval/score.ts --baseline eval/fixtures/smoke-arm-b-official.json --candidate eval/fixtures/smoke-arm-c-router.json
 ```
 
 ## License

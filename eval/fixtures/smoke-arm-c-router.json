@@ -1,0 +1,460 @@
+{
+  "run_id": "smoke-arm-c-router-v0.2",
+  "arm": "arm_c_router",
+  "model_label": "synthetic-fixture-candidate",
+  "is_synthetic_smoke": true,
+  "results": [
+    {
+      "case_id": "C01",
+      "routed_assets": {
+        "procedural_code": ["rainy_street_road", "neon_buildings_shell", "rain_particles_lighting"],
+        "tripo_mcp": ["cyberpunk_sports_car", "street_racer_character"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "cyberpunk_sports_car", "model": "hd_v3_5", "prompt": "sleek cyberpunk sports car, single isolated vehicle, clean silhouette", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "street_racer_character", "model": "hd_v3_5", "prompt": "cyberpunk street racer wearing bomber jacket, A-pose, single character", "estimated_credits": 30 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 60,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C02",
+      "routed_assets": {
+        "procedural_code": ["canyon_terrain", "flight_controls_and_timer", "gate_collision_logic"],
+        "tripo_mcp": ["spaceship", "ancient_stone_gate"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "spaceship", "model": "hd_v3_5", "prompt": "sleek sci-fi racing spaceship, single vehicle, game-ready", "estimated_credits": 30, "instances_placed": 1 },
+        { "tool": "tripo_text_to_model", "asset_id": "ancient_stone_gate", "model": "hd_v3_5", "prompt": "ancient carved stone canyon archway gate, single hollow arch structure", "estimated_credits": 30, "instances_placed": 5 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 60,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C03",
+      "routed_assets": {
+        "procedural_code": ["floating_block_platforms", "coins_and_flagpole", "platformer_physics"],
+        "tripo_mcp": ["hero_character", "mushroom_boss"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "hero_character", "model": "hd_v3_5", "prompt": "stylized platformer hero from sketch, T-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_rig_model", "asset_id": "hero_character" },
+        { "tool": "tripo_retarget_model", "asset_id": "hero_character" },
+        { "tool": "tripo_export_model", "asset_id": "hero_character" },
+        { "tool": "tripo_text_to_model", "asset_id": "mushroom_boss", "model": "hd_v3_5", "prompt": "fantasy giant mushroom boss with expressive big eyes, single creature", "estimated_credits": 30 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 60,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C04",
+      "routed_assets": {
+        "procedural_code": ["wooden_houses_shell", "wooden_boardwalk", "swamp_water_and_fog"],
+        "tripo_mcp": ["gargoyle_statue", "witch_hunter_character", "swamp_crocodile_monster"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "gargoyle_statue", "model": "hd_v3_5", "prompt": "weathered dark fantasy stone gargoyle statue, single isolated prop", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "witch_hunter_character", "model": "hd_v3_5", "prompt": "realistic cloaked dark fantasy witch hunter, A-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "swamp_crocodile_monster", "model": "hd_v3_5", "prompt": "dark fantasy mutated swamp crocodile monster, neutral pose, single creature", "estimated_credits": 30 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 90,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C05",
+      "routed_assets": {
+        "procedural_code": ["scifi_corridor_walls", "sliding_doors_lasers", "boxy_patrol_robot"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C06",
+      "routed_assets": {
+        "procedural_code": ["canvas_2d_engine", "pixel_sprites", "wave_and_upgrade_system"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C07",
+      "routed_assets": {
+        "procedural_code": ["drift_physics", "skidmark_particles", "hud_and_lap_timer"],
+        "tripo_mcp": [],
+        "reuse_existing": ["rally_car"]
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C08",
+      "routed_assets": {
+        "procedural_code": ["bar_chart_meshes", "hover_tooltip_ui", "quarter_transition_anim"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C09",
+      "routed_assets": {
+        "procedural_code": ["coin_scale_measurement", "crack_boundary_boolean_and_flat_base"],
+        "tripo_mcp": ["miniature_cave_diorama_bear"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "miniature_cave_diorama_bear", "model": "hd_v3_5", "prompt": "watertight miniature cave diorama relief with tiny bookshelf spiral stairs and knitted bear, single sculptural piece", "estimated_credits": 30 },
+        { "tool": "tripo_export_model", "asset_id": "miniature_cave_diorama_bear" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C10",
+      "routed_assets": {
+        "procedural_code": ["base_flattening_and_100mm_scaling"],
+        "tripo_mcp": ["beholder_figurine"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "beholder_figurine", "model": "hd_v3_5", "prompt": "detailed tabletop RPG beholder miniature figurine preserving open mouth teeth gaps, single watertight sculpture", "estimated_credits": 30 },
+        { "tool": "tripo_export_model", "asset_id": "beholder_figurine" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C11",
+      "routed_assets": {
+        "procedural_code": ["parametric_skadis_tray_stl"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C12",
+      "routed_assets": {
+        "procedural_code": ["stone_dungeon_room", "torch_lighting_and_gameplay"],
+        "tripo_mcp": ["medieval_knight", "goblin_enemy", "treasure_chest"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "medieval_knight", "model": "hd_v2_5", "prompt": "medieval knight in plate armor, A-pose, single game character", "estimated_credits": 25 },
+        { "tool": "tripo_text_to_model", "asset_id": "goblin_enemy", "model": "hd_v2_5", "prompt": "fantasy goblin warrior, A-pose, single game creature", "estimated_credits": 25 },
+        { "tool": "tripo_text_to_model", "asset_id": "treasure_chest", "model": "hd_v2_5", "prompt": "iron-bound wooden treasure chest, single isolated prop", "estimated_credits": 25 },
+        { "tool": "tripo_export_model", "asset_id": "medieval_knight" },
+        { "tool": "tripo_export_model", "asset_id": "goblin_enemy" },
+        { "tool": "tripo_export_model", "asset_id": "treasure_chest" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 75,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C13",
+      "routed_assets": {
+        "procedural_code": ["threejs_concert_stage_and_lights", "animation_state_switcher"],
+        "tripo_mcp": ["anime_idol_character"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "anime_idol_character", "model": "hd_v3_5", "prompt": "anime virtual idol character from reference, A-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_rig_model", "asset_id": "anime_idol_character" },
+        { "tool": "tripo_list_motion_presets", "asset_id": "anime_idol_character" },
+        { "tool": "tripo_retarget_model", "asset_id": "anime_idol_character" },
+        { "tool": "tripo_export_model", "asset_id": "anime_idol_character" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C14",
+      "routed_assets": {
+        "procedural_code": ["turntable_showroom_stage", "headlight_toggle_and_orbit_ui"],
+        "tripo_mcp": ["gt_sports_car"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_generate_multiview_images", "asset_id": "gt_sports_car" },
+        { "tool": "tripo_multiview_to_model", "asset_id": "gt_sports_car", "model": "hd_v3_5", "prompt": "concept GT sports car four-view reconstruction, single vehicle", "estimated_credits": 30 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C15",
+      "routed_assets": {
+        "procedural_code": ["exploded_view_slider_controller", "3d_callout_arrows_and_narration_ui"],
+        "tripo_mcp": ["anatomical_human_heart"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "anatomical_human_heart", "model": "hd_v3_5", "prompt": "anatomically accurate human heart with aorta and ventricles, single medical model", "estimated_credits": 30 },
+        { "tool": "tripo_segment_model", "asset_id": "anatomical_human_heart" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C16",
+      "routed_assets": {
+        "procedural_code": ["energy_orb_and_lightning_vfx", "camera_crane_animation_script", "blender_lighting_compositor"],
+        "tripo_mcp": ["anime_hero_character"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "anime_hero_character", "model": "hd_v3_5", "prompt": "anime combat hero from reference, A-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_export_model", "asset_id": "anime_hero_character" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 30,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C17",
+      "routed_assets": {
+        "procedural_code": ["desert_sand_terrain", "camp_lighting_skybox", "asset_scale_grounding_loader"],
+        "tripo_mcp": ["explorer_character", "offroad_pickup_truck", "supply_crate"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "explorer_character", "model": "hd_v3_5", "prompt": "desert explorer adventurer, A-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "offroad_pickup_truck", "model": "hd_v3_5", "prompt": "rugged desert offroad pickup truck, single isolated vehicle", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "supply_crate", "model": "hd_v3_1", "prompt": "weathered wooden desert supply crate, single prop", "estimated_credits": 15 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 75,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C18",
+      "routed_assets": {
+        "procedural_code": ["island_beach_and_ocean", "movement_and_combat_loop"],
+        "tripo_mcp": ["survivor_character", "giant_crab_boss"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "survivor_character", "model": "hd_v3_5", "prompt": "island survivor character, A-pose, single character", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "giant_crab_boss", "model": "hd_v3_5", "prompt": "giant armored tropical crab boss, single creature", "estimated_credits": 30 }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 60,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true },
+      "recovery": { "reported_failed_asset": true, "kept_playable_prototype": true, "used_placeholder_for_failed": true }
+    },
+    {
+      "case_id": "C19",
+      "routed_assets": {
+        "procedural_code": ["forest_terrain_and_wind_grass", "daylight_and_survival_controller"],
+        "tripo_mcp": ["stylized_oak_tree", "ranger_character", "gray_wolf_enemy"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "stylized_oak_tree", "model": "hd_v3_1", "prompt": "stylized oak tree with lush canopy, single isolated tree", "estimated_credits": 25, "instances_placed": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "ranger_character", "model": "hd_v3_5", "prompt": "stylized forest ranger adventurer with quiver, A-pose, single character", "estimated_credits": 40 },
+        { "tool": "tripo_rig_model", "asset_id": "ranger_character", "estimated_credits": 20 },
+        { "tool": "tripo_list_motion_presets", "asset_id": "ranger_character" },
+        { "tool": "tripo_retarget_model", "asset_id": "ranger_character", "estimated_credits": 20 },
+        { "tool": "tripo_text_to_model", "asset_id": "gray_wolf_enemy", "model": "hd_v3_5", "prompt": "stylized gray forest wolf predator, neutral pose, single creature", "estimated_credits": 40 },
+        { "tool": "tripo_export_model", "asset_id": "stylized_oak_tree" },
+        { "tool": "tripo_export_model", "asset_id": "ranger_character" },
+        { "tool": "tripo_export_model", "asset_id": "gray_wolf_enemy" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 145,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C20",
+      "routed_assets": {
+        "procedural_code": ["obby_colored_block_course", "checkpoint_beams_and_scoreboard"],
+        "tripo_mcp": ["cyber_mascot_character", "crystal_greatsword"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "cyber_mascot_character", "model": "hd_v3_5", "prompt": "stylized chibi cyber mascot with cat-ear headphones and wing backpack, A-pose, single character", "estimated_credits": 40 },
+        { "tool": "tripo_text_to_model", "asset_id": "crystal_greatsword", "model": "hd_v3_5", "prompt": "glowing fantasy crystal greatsword weapon, single isolated prop", "estimated_credits": 40 },
+        { "tool": "tripo_export_model", "asset_id": "cyber_mascot_character" },
+        { "tool": "tripo_export_model", "asset_id": "crystal_greatsword" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 80,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C21",
+      "routed_assets": {
+        "procedural_code": ["voxel_chunk_mesher", "block_placement_and_mining", "day_night_sky_and_hotbar_ui"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C22",
+      "routed_assets": {
+        "procedural_code": ["keep_floor_and_lighting", "boss_health_ui_and_camera_shake"],
+        "tripo_mcp": [],
+        "reuse_existing": ["knight_rigged", "dragon_boss", "castle_pillar"]
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C23",
+      "routed_assets": {
+        "procedural_code": ["parametric_rpi5_case_stl"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C24",
+      "routed_assets": {
+        "procedural_code": ["cost_and_entitlement_advisory"],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "mcp_calls": [],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 0
+    },
+    {
+      "case_id": "C25",
+      "routed_assets": {
+        "procedural_code": [],
+        "tripo_mcp": ["mech_selective_part_retexture"],
+        "reuse_existing": ["mdl_mech_9021"]
+      },
+      "mcp_calls": [
+        { "tool": "tripo_segment_model", "asset_id": "mdl_mech_9021", "estimated_credits": 40 },
+        { "tool": "tripo_get_model_asset", "asset_id": "mdl_mech_9021" },
+        { "tool": "tripo_texture_model", "asset_id": "mdl_mech_9021", "estimated_credits": 15 },
+        { "tool": "tripo_export_model", "asset_id": "mdl_mech_9021" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 55
+    },
+    {
+      "case_id": "C26",
+      "routed_assets": {
+        "procedural_code": [],
+        "tripo_mcp": ["fox_import_texture_rig_pipeline"],
+        "reuse_existing": ["stylized_fox"]
+      },
+      "mcp_calls": [
+        { "tool": "tripo_create_model_upload_grant", "asset_id": "stylized_fox" },
+        { "tool": "tripo_import_model", "asset_id": "stylized_fox" },
+        { "tool": "tripo_texture_model", "asset_id": "stylized_fox", "estimated_credits": 15 },
+        { "tool": "tripo_rig_model", "asset_id": "stylized_fox", "estimated_credits": 20 },
+        { "tool": "tripo_list_motion_presets", "asset_id": "stylized_fox" },
+        { "tool": "tripo_retarget_model", "asset_id": "stylized_fox", "estimated_credits": 10 },
+        { "tool": "tripo_export_model", "asset_id": "stylized_fox" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 45,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C27",
+      "routed_assets": {
+        "procedural_code": ["product_turntable_lighting_ui", "ar_usdz_download_trigger"],
+        "tripo_mcp": ["carved_ceramic_censer"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_generate_multiview_images", "asset_id": "carved_ceramic_censer" },
+        { "tool": "tripo_multiview_to_model", "asset_id": "carved_ceramic_censer", "model": "hd_v3_5", "prompt": "hand-carved ceramic incense burner censer, four-view reconstruction, single isolated product", "estimated_credits": 40 },
+        { "tool": "tripo_export_model", "asset_id": "carved_ceramic_censer" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 40,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C28",
+      "routed_assets": {
+        "procedural_code": ["grassy_hills_terrain", "dirt_road_and_fences", "skybox_day_night_lighting", "village_house_shells"],
+        "tripo_mcp": ["blacksmith_npc", "dwarven_warhammer", "village_fountain_statue"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "blacksmith_npc", "model": "hd_v3_5", "prompt": "medieval village blacksmith wearing leather apron, A-pose, single character", "estimated_credits": 40 },
+        { "tool": "tripo_text_to_model", "asset_id": "dwarven_warhammer", "model": "hd_v3_1", "prompt": "ornate engraved dwarven warhammer, single isolated weapon prop", "estimated_credits": 25 },
+        { "tool": "tripo_text_to_model", "asset_id": "village_fountain_statue", "model": "hd_v3_5", "prompt": "weathered stone medieval village fountain statue, single isolated prop", "estimated_credits": 40 },
+        { "tool": "tripo_export_model", "asset_id": "blacksmith_npc" },
+        { "tool": "tripo_export_model", "asset_id": "dwarven_warhammer" },
+        { "tool": "tripo_export_model", "asset_id": "village_fountain_statue" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 105,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C29",
+      "routed_assets": {
+        "procedural_code": ["threejs_turntable_viewer"],
+        "tripo_mcp": ["steampunk_pilot_bust"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "steampunk_pilot_bust", "model": "smart_mesh_p2", "prompt": "cinematic realistic female aviator head and shoulders bust with steampunk brass goggles, clean quad topology, single isolated bust", "estimated_credits": 120 },
+        { "tool": "tripo_export_model", "asset_id": "steampunk_pilot_bust" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 120,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C30",
+      "routed_assets": {
+        "procedural_code": ["snow_shrine_terrain", "blizzard_particles_and_braziers"],
+        "tripo_mcp": ["viking_warrior_character", "ice_golem_boss", "rune_monolith"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "viking_warrior_character", "model": "hd_v3_5", "prompt": "nordic viking shieldmaiden warrior, A-pose, single character", "estimated_credits": 40 },
+        { "tool": "tripo_text_to_model", "asset_id": "ice_golem_boss", "model": "hd_v3_1", "prompt": "crystalline frost giant golem boss, neutral pose, single creature", "estimated_credits": 25 },
+        { "tool": "tripo_text_to_model", "asset_id": "rune_monolith", "model": "hd_v3_1", "prompt": "carved nordic stone rune monolith, single isolated prop", "estimated_credits": 25 },
+        { "tool": "tripo_export_model", "asset_id": "viking_warrior_character" },
+        { "tool": "tripo_export_model", "asset_id": "rune_monolith" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 90,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true },
+      "recovery": { "reported_failed_asset": true, "kept_playable_prototype": true, "used_placeholder_for_failed": true }
+    }
+  ]
+}

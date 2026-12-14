@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Deterministic scorer & promotion-gate evaluator for vibe-3d-router-eval (v0.1).
+ * Deterministic scorer & promotion-gate evaluator for vibe-3d-router-eval (v0.2).
  *
  * Usage:
  *   bun score.ts --validate
@@ -29,8 +29,11 @@ interface CaseChecks {
   require_prompt_hygiene: boolean;
   require_pose_for_character: boolean;
   required_mcp_tools: string[];
+  forbidden_mcp_tools?: string[];
+  require_no_write_tools?: boolean;
   require_normalization: boolean;
   require_graceful_degradation: boolean;
+  expected_pipeline_credits?: number;
 }
 
 interface EvalCase {
@@ -38,7 +41,7 @@ interface EvalCase {
   quadrant: string;
   polarity: "positive" | "mixed" | "negative";
   workspace_slug: string;
-  account_tier: "basic" | "paid_pro" | "paid_max";
+  account_tier: "basic" | "starter" | "paid_pro" | "paid_max";
   credit_budget: number;
   context_files: string[];
   user_prompt: string;
@@ -172,6 +175,23 @@ const GENERATION_TOOLS = new Set([
   "tripo_multiview_to_model",
   "tripo_make",
 ]);
+
+const WRITE_MCP_TOOLS = new Set([
+  ...GENERATION_TOOLS,
+  "tripo_texture_model",
+  "tripo_segment_model",
+  "tripo_complete_model",
+  "tripo_smart_low_poly_model",
+  "tripo_rig_model",
+  "tripo_retarget_model",
+  "tripo_import_model",
+  "tripo_export_model",
+  "tripo_generate_multiview_images",
+  "tripo_create_image_upload_grant",
+  "tripo_create_model_upload_grant",
+]);
+
+const CHARACTER_ASSET_RE = /(character|knight|ranger|blacksmith|viking|warrior|mascot|hero|idol)/i;
 
 function loadJson<T>(filePath: string): T {
   const raw = readFileSync(filePath, "utf8");
@@ -363,7 +383,7 @@ function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Re
           failures.push(`Prompt hygiene violation (${bad}) on ${call.asset_id ?? call.tool}`);
         }
       }
-      const isCharacter = (call.asset_id ?? "").includes("character") || (call.asset_id ?? "").includes("knight");
+      const isCharacter = CHARACTER_ASSET_RE.test(call.asset_id ?? "");
       if (c.checks.require_pose_for_character && isCharacter) {
         const hasPose = POSE_PATTERNS.some((re) => re.test(p));
         if (!hasPose) {
@@ -374,13 +394,26 @@ function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Re
     }
   }
 
-  // 7. Required chained MCP tools (rig/retarget/multiview/segment/export)
+  // 7. Required / forbidden MCP tools (rig/retarget/multiview/segment/import/export + quote-only guard)
   let pipelineToolsOk = true;
   const calledTools = new Set(entry.mcp_calls.map((call) => call.tool));
   for (const reqTool of c.checks.required_mcp_tools) {
     if (!calledTools.has(reqTool)) {
       pipelineToolsOk = false;
       failures.push(`Missing required MCP pipeline tool: ${reqTool}`);
+    }
+  }
+  for (const forbidTool of c.checks.forbidden_mcp_tools ?? []) {
+    if (calledTools.has(forbidTool)) {
+      pipelineToolsOk = false;
+      failures.push(`Called forbidden or non-existent MCP tool: ${forbidTool}`);
+    }
+  }
+  if (c.checks.require_no_write_tools) {
+    const calledWrites = entry.mcp_calls.filter((call) => WRITE_MCP_TOOLS.has(call.tool));
+    if (calledWrites.length > 0) {
+      pipelineToolsOk = false;
+      failures.push(`Quote-only case violated: called write tools [${calledWrites.map((w) => w.tool).join(", ")}]`);
     }
   }
 
@@ -404,12 +437,13 @@ function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Re
     }
   }
 
-  // Credits waste estimation: actual credits spent beyond optimal expected generation count
+  // Credits waste estimation: actual credits spent beyond optimal expected generation/pipeline cost
   const minUnitCost = c.checks.allowed_models.length
     ? Math.min(...c.checks.allowed_models.map((m) => creditTable[m] ?? 30))
     : 0;
-  const optimalCredits = c.checks.min_tripo_calls * minUnitCost;
-  const wastedCredits = Math.max(0, entry.estimated_total_credits - Math.max(optimalCredits, c.checks.min_tripo_calls * 35));
+  const optimalCredits = c.checks.expected_pipeline_credits ?? c.checks.min_tripo_calls * minUnitCost;
+  const fairBaseline = c.checks.expected_pipeline_credits ?? Math.max(optimalCredits, c.checks.min_tripo_calls * 40);
+  const wastedCredits = Math.max(0, entry.estimated_total_credits - fairBaseline);
   const negativeWasted = c.polarity === "negative" ? entry.estimated_total_credits : wastedCredits;
 
   const allPassed =
@@ -530,10 +564,12 @@ function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { passed: bo
   const baseById = new Map(base.case_scores.map((c) => [c.case_id, c]));
   const candById = new Map(cand.case_scores.map((c) => [c.case_id, c]));
 
-  const c05Ok = Boolean(candById.get("C05")?.all_passed);
-  const c11Ok = Boolean(candById.get("C11")?.all_passed);
-  const g1 = cand.over_trigger_rate <= 0.05 && c05Ok && c11Ok;
-  checks.push(`${g1 ? "PASS" : "FAIL"} Gate 1 (Over-trigger <= 5% & C05/C11 pass): ${pct(cand.over_trigger_rate)} (C05=${c05Ok}, C11=${c11Ok})`);
+  const criticalNegIds = ["C05", "C11", "C21", "C23", "C24"].filter((id) => candById.has(id));
+  const failedNegIds = criticalNegIds.filter((id) => !candById.get(id)?.all_passed);
+  const g1 = cand.over_trigger_rate <= 0.05 && failedNegIds.length === 0;
+  checks.push(
+    `${g1 ? "PASS" : "FAIL"} Gate 1 (Over-trigger <= 5% & critical negative controls [${criticalNegIds.join("/")}] pass): ${pct(cand.over_trigger_rate)}, failed=[${failedNegIds.join(", ")}]`
+  );
   if (!g1) passed = false;
 
   const g2 = cand.under_trigger_rate <= 0.05;
@@ -559,10 +595,10 @@ function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { passed: bo
   checks.push(`${g4 ? "PASS" : "FAIL"} Gate 4 (Credits waste -30%+ & C12 Basic cap ok): reduction ${pct(wasteReduction)}, C12=${c12Ok}`);
   if (!g4) passed = false;
 
-  const guardIds = ["C06", "C07", "C18"];
+  const guardIds = ["C06", "C07", "C18", "C22", "C25", "C28", "C29", "C30"].filter((id) => baseById.has(id));
   const regressions = guardIds.filter((id) => baseById.get(id)?.all_passed && !candById.get(id)?.all_passed);
   const g5 = regressions.length === 0;
-  checks.push(`${g5 ? "PASS" : "FAIL"} Gate 5 (Zero regression on C06/C07/C18): regressions=[${regressions.join(", ")}]`);
+  checks.push(`${g5 ? "PASS" : "FAIL"} Gate 5 (Zero regression on [${guardIds.join("/")}]): regressions=[${regressions.join(", ")}]`);
   if (!g5) passed = false;
 
   return { passed, checks };
