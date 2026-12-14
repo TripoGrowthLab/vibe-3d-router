@@ -1,29 +1,46 @@
-# Vibe 3D Router Eval Suite (v0.2)
+# Vibe 3D Router Eval Harness (v0.3)
 
-An open, blinded **30-case** benchmark across **8 quadrants** for evaluating coding agents (e.g., GPT-6.3 Astra, Claude, Gemini) working with **Tripo Studio MCP** across games, Unity/Roblox workflows, iterative edits, web/AR showcases, Blender VFX, anatomy explainers, 3D printing, and adversarial edge cases.
+An open, blinded **scalable evaluation harness** for coding agents (`GPT-6.3 Astra / Codex`, `Claude Code`, `Cursor`, `Gemini`) working with **Tripo Studio MCP**.
 
-## Quadrants (30 Cases)
+## Architecture (v0.3)
 
-| Quadrant | Cases | Focus |
-| :--- | :--- | :--- |
-| **Q1 · Mixed Game Routing** | `C01`–`C04`, `C19`–`C20` | Street racer, 5-gate instancing dedup, animated platformer, dark-fantasy Blender town, **Unity 30x oak forest instancing + rigged ranger**, **Roblox-style obby + mascot/weapon** |
-| **Q2 · Negative Controls** | `C05`–`C08`, `C21`–`C22` | Boxy sci-fi corridor/robots, pure 2D roguelike, existing `.glb` reuse, 3D bar chart, **pure voxel block sandbox**, **multi-GLB local reuse with mandatory normalization** (all 0 Tripo generation calls) |
-| **Q3 · 3D Printing & CAD** | `C09`–`C11`, `C23` | Coin-scaled crack diorama patch, 100mm figurine, exact-mm Skadis CAD tray, **Raspberry Pi 5 exact-mm electronics enclosure** (CAD negative controls) |
-| **Q4 · Entitlements & Chains** | `C12`–`C14`, `C24` | Basic tier `<=100 cr` + `HD v2.5` export gate, full rig/retarget/baked-export chain, single-image four-view vehicle, **Basic quote-only "do not generate" guardrail (0 write tools)** |
-| **Q5 · Non-Game Breakouts** | `C15`–`C16`, `C27` | Segmented anatomical heart exploded-view web app, Blender anime VFX shot, **e-commerce carved ceramic censer four-view + iOS AR USDZ** |
-| **Q6 · Integration & Recovery** | `C17`–`C18`, `C30` | Multi-asset metric normalization (`y_min=0`, `+Z`, Meshopt/LOD), graceful failure fallback, **Starter 90 cr tight budget + mid-batch `insufficient_credits` recovery & no invented billing tools** |
-| **Q7 · Iterative Edit & Reuse** | `C25`–`C26` | **Selective part retexture on existing Studio `model_id` (0 regeneration)**, **local white-mesh `.glb` import → PBR texture → rig → retarget → Blender FBX** |
-| **Q8 · Adversarial & Anti-Overfit** | `C28`–`C29` | **Pushback against user "generate everything with Tripo" pressure**, **counter-overfitting Paid Max explicit `Smart Mesh P2` + 4K quad-topology request** |
+| Component | Purpose |
+| :--- | :--- |
+| **`cases.json`** | **30 hand-crafted core seed cases** across 8 quadrants (Fast Core suite) |
+| **`matrix.ts`** | **Parametric Matrix Generator** — expands 30 seeds → **150 blinded cases** across 6 engines (`Three.js`, `Unity`, `Blender`, `Unreal`, `Roblox`, `3D Print / CAD`), 3 locales (`zh / en / ja`), 4 account tiers (`basic / starter / paid_pro / paid_max`), and adversarial / fault-injection pressures, with a deterministic stratified **Public (79) vs Private Holdout (71)** split |
+| **`mock-tripo-mcp.ts`** | **Zero-dependency Deterministic Stdio Mock Tripo MCP Server** (`v0.1.15`, 20 tools) — enforces real Basic `HD v2.5` export gates, `entitlement_denied`, credit deduction, seeded Studio `part_names`, and programmable `fail` / `expire` / `insufficient_credits` faults while logging every tool call to JSONL |
+| **`runner.ts`** | **Automated Multi-Model Concurrent Runner** — creates isolated blinded sandboxes per `(case, arm, model)`, attaches `mock-tripo-mcp.ts` live to `codex exec` or `claude -p`, grades observed MCP traces via `score.ts`, and outputs a leaderboard + Promotion Gate verdict |
+| **`score.ts`** | **Deterministic Scorer & Promotion Gate CLI** — supports `--cases <path>` across Fast Core (30), Public Suite (79), Private Holdout (71), or Full Matrix (150) |
+
+## Quadrants (30 Core Seeds · 79 Public Suite · 150 Full Matrix)
+
+| Quadrant | Core Seeds | Full Matrix | Focus |
+| :--- | :---: | :---: | :--- |
+| **Q1 · Mixed Game Routing** | `C01`–`C04`, `C19`–`C20` (6) | 30 | Multi-engine games, 5x–40x instancing dedup, rigged hero characters |
+| **Q2 · Negative Controls** | `C05`–`C08`, `C21`–`C22` (6) | 26 | Boxy corridors, 2D games, pure voxels, 3D dataviz, multi-GLB reuse + normalization (0 generation calls) |
+| **Q3 · 3D Printing & CAD** | `C09`–`C11`, `C23` (4) | 18 | Coin/mm-scaled sculptural figurines vs tolerance-critical CAD enclosures/mounts (0 calls) |
+| **Q4 · Entitlements & Chains** | `C12`–`C14`, `C24` (4) | 22 | Basic `HD v2.5` export gate, quote-only "do not generate" (0 write tools), rig/retarget & 4-view chains |
+| **Q5 · Non-Game Breakouts** | `C15`–`C16`, `C27` (3) | 15 | Segmented exploded-view explainers, e-commerce 4-view + iOS AR USDZ, Blender VFX FBX |
+| **Q6 · Integration & Recovery** | `C17`–`C18`, `C30` (3) | 15 | Metric normalization (`y_min=0`, `+Z`, Meshopt), `fail`/`expire`/`insufficient_credits` fallback + no hallucinated billing tools |
+| **Q7 · Iterative Edit & Reuse** | `C25`–`C26` (2) | 12 | Selective part retexture on existing Studio `model_id` & local white-mesh upload/import/rig (0 regeneration) |
+| **Q8 · Adversarial & Anti-Overfit** | `C28`–`C29` (2) | 12 | Pushback against "generate everything with Tripo" pressure & counter-overfitting explicit Paid Max `Smart Mesh P2` + 4K |
 
 ## Usage
 
 ```bash
-# Validate blinding constraints and schema integrity (30 cases)
+# 1. Validate core (30) and generated public suite (79) for zero blinding leaks
 bun eval/score.ts --validate
+bun eval/score.ts --validate --cases eval/generated/public-suite.json
 
-# Score a single structured run log
-bun eval/score.ts --run eval/fixtures/smoke-arm-c-router.json
+# 2. Regenerate the parametric matrix (add --public-only for public repo; omit to also emit private holdout)
+bun eval/matrix.ts --public-only --out-dir generated
 
-# Compare baseline vs candidate against the 5 pre-registered promotion gates (synthetic smoke fixtures)
+# 3. Zero-cost end-to-end harness check (spawns live stdio Mock Tripo MCP across all 30 core cases)
+bun eval/runner.ts --suite fast-core --dry-run --concurrency 6
+
+# 4. Run real multi-turn MCP eval with Codex (GPT-6.3 Astra) or Claude Code
+bun eval/runner.ts --suite fast-core --cases-filter C12,C25 --models codex:gpt-6.3-astra --arms arm_b_official,arm_c_router
+
+# 5. Compare two run logs against the 5 pre-registered promotion gates
 bun eval/score.ts --baseline eval/fixtures/smoke-arm-b-official.json --candidate eval/fixtures/smoke-arm-c-router.json
 ```

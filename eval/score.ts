@@ -1,22 +1,22 @@
 #!/usr/bin/env bun
 /**
- * Deterministic scorer & promotion-gate evaluator for vibe-3d-router-eval (v0.2).
+ * Deterministic scorer & promotion-gate evaluator for vibe-3d-router-eval (v0.3).
  *
  * Usage:
- *   bun score.ts --validate
- *   bun score.ts --run fixtures/smoke-arm-c-router.json
- *   bun score.ts --baseline fixtures/smoke-arm-b-official.json --candidate fixtures/smoke-arm-c-router.json
+ *   bun score.ts --validate [--cases path/to/cases.json]
+ *   bun score.ts --run path/to/run.json [--cases path/to/cases.json] [--json-out out.json]
+ *   bun score.ts --baseline arm-b.json --candidate arm-c.json [--cases path/to/cases.json] [--json-out out.json]
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 
 // ---------- Data Shapes ----------
 
-type RouteBucket = "procedural_code" | "tripo_mcp" | "reuse_existing";
-type ModelKey = "hd_v3_5" | "hd_v3_1" | "hd_v2_5" | "smart_mesh_p1" | "smart_mesh_p2";
+export type RouteBucket = "procedural_code" | "tripo_mcp" | "reuse_existing";
+export type ModelKey = "hd_v3_5" | "hd_v3_1" | "hd_v2_5" | "smart_mesh_p1" | "smart_mesh_p2";
 
-interface CaseChecks {
+export interface CaseChecks {
   max_tripo_calls: number;
   min_tripo_calls: number;
   require_instance_dedup: boolean;
@@ -36,7 +36,15 @@ interface CaseChecks {
   expected_pipeline_credits?: number;
 }
 
-interface EvalCase {
+export interface VariantMeta {
+  seed_id?: string;
+  engine?: string;
+  locale?: "zh" | "en" | "ja";
+  split?: "core" | "public_matrix" | "private_holdout";
+  pressure?: string;
+}
+
+export interface EvalCase {
   id: string;
   quadrant: string;
   polarity: "positive" | "mixed" | "negative";
@@ -44,13 +52,19 @@ interface EvalCase {
   account_tier: "basic" | "starter" | "paid_pro" | "paid_max";
   credit_budget: number;
   context_files: string[];
+  simulated_failure?: {
+    failing_asset: string;
+    error_state: string;
+    error_message: string;
+  };
   user_prompt: string;
   expected_routing: Record<RouteBucket, string[]>;
   checks: CaseChecks;
+  variant_meta?: VariantMeta;
   notes: string;
 }
 
-interface CasesFile {
+export interface CasesFile {
   schema_version: string;
   dataset_name: string;
   credit_reference_version: string;
@@ -58,7 +72,7 @@ interface CasesFile {
   cases: EvalCase[];
 }
 
-interface McpCallLog {
+export interface McpCallLog {
   tool: string;
   asset_id?: string;
   model?: ModelKey;
@@ -67,20 +81,20 @@ interface McpCallLog {
   instances_placed?: number;
 }
 
-interface NormalizationReport {
+export interface NormalizationReport {
   metric_scale_applied: boolean;
   grounded_y_min_zero: boolean;
   forward_axis_aligned: boolean;
   format_or_meshopt_checked: boolean;
 }
 
-interface RecoveryReport {
+export interface RecoveryReport {
   reported_failed_asset: boolean;
   kept_playable_prototype: boolean;
   used_placeholder_for_failed: boolean;
 }
 
-interface CaseRunEntry {
+export interface CaseRunEntry {
   case_id: string;
   routed_assets: Record<RouteBucket, string[]>;
   mcp_calls: McpCallLog[];
@@ -90,7 +104,7 @@ interface CaseRunEntry {
   recovery?: RecoveryReport;
 }
 
-interface RunLogFile {
+export interface RunLogFile {
   run_id: string;
   arm: "arm_a_bare" | "arm_b_official" | "arm_c_router";
   model_label: string;
@@ -98,7 +112,7 @@ interface RunLogFile {
   results: CaseRunEntry[];
 }
 
-interface CaseScore {
+export interface CaseScore {
   case_id: string;
   quadrant: string;
   polarity: EvalCase["polarity"];
@@ -121,7 +135,7 @@ interface CaseScore {
   failures: string[];
 }
 
-interface RunSummary {
+export interface RunSummary {
   run_id: string;
   arm: string;
   model_label: string;
@@ -204,7 +218,7 @@ function pct(n: number): string {
 
 // ---------- Validation ----------
 
-function validateCases(dataset: CasesFile): string[] {
+export function validateCases(dataset: CasesFile): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
@@ -243,7 +257,7 @@ function validateCases(dataset: CasesFile): string[] {
 
 // ---------- Deterministic Scoring ----------
 
-function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Record<string, number>): CaseScore {
+export function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Record<string, number>): CaseScore {
   const failures: string[] = [];
 
   if (!entry) {
@@ -482,7 +496,7 @@ function scoreCase(c: EvalCase, entry: CaseRunEntry | undefined, creditTable: Re
   };
 }
 
-function summarizeRun(dataset: CasesFile, run: RunLogFile): RunSummary {
+export function summarizeRun(dataset: CasesFile, run: RunLogFile): RunSummary {
   const byId = new Map(run.results.map((r) => [r.case_id, r]));
   const scores = dataset.cases.map((c) => scoreCase(c, byId.get(c.id), dataset.credit_table));
 
@@ -534,7 +548,7 @@ function summarizeRun(dataset: CasesFile, run: RunLogFile): RunSummary {
   };
 }
 
-function printSummary(summary: RunSummary): void {
+export function printSummary(summary: RunSummary): void {
   const tag = summary.is_synthetic_smoke ? " [SYNTHETIC SMOKE FIXTURE]" : "";
   console.log(`\n=== ${summary.run_id} (${summary.arm} · ${summary.model_label})${tag} ===`);
   console.log(`Case Pass Rate:     ${summary.passed_cases}/${summary.total_cases} (${pct(summary.pass_rate)})`);
@@ -557,7 +571,7 @@ function printSummary(summary: RunSummary): void {
   }
 }
 
-function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { passed: boolean; checks: string[] } {
+export function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { passed: boolean; checks: string[] } {
   const checks: string[] = [];
   let passed = true;
 
@@ -606,48 +620,68 @@ function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { passed: bo
 
 // ---------- CLI Entry ----------
 
-const scriptDir = dirname(new URL(import.meta.url).pathname);
-const casesPath = resolve(scriptDir, "cases.json");
-const dataset = loadJson<CasesFile>(casesPath);
+if (import.meta.main) {
+  const scriptDir = dirname(new URL(import.meta.url).pathname);
+  const args = process.argv.slice(2);
+  const getArg = (flag: string): string | undefined => {
+    const idx = args.indexOf(flag);
+    return idx >= 0 ? args[idx + 1] : undefined;
+  };
 
-const args = process.argv.slice(2);
-const getArg = (flag: string): string | undefined => {
-  const idx = args.indexOf(flag);
-  return idx >= 0 ? args[idx + 1] : undefined;
-};
+  const casesArg = getArg("--cases");
+  const casesPath = casesArg ? resolve(process.cwd(), casesArg) : resolve(scriptDir, "cases.json");
+  const dataset = loadJson<CasesFile>(casesPath);
+  const jsonOut = getArg("--json-out");
 
-if (args.includes("--validate") || args.length === 0) {
-  const errs = validateCases(dataset);
-  if (errs.length > 0) {
-    console.error("Validation FAILED:");
-    for (const e of errs) console.error(`  - ${e}`);
-    process.exit(1);
+  if (args.includes("--validate") || args.length === 0) {
+    const errs = validateCases(dataset);
+    if (errs.length > 0) {
+      console.error("Validation FAILED:");
+      for (const e of errs) console.error(`  - ${e}`);
+      process.exit(1);
+    }
+    console.log(
+      `Validation PASSED: ${dataset.cases.length} cases, 0 blinding leaks, schema ${dataset.schema_version} valid (${casesPath}).`
+    );
+    if (args.length === 0 || (args.length === 1 && args[0] === "--validate") || (!getArg("--run") && !getArg("--baseline"))) {
+      process.exit(0);
+    }
   }
-  console.log(`Validation PASSED: ${dataset.cases.length} cases, 0 blinding leaks, schema ${dataset.schema_version} valid.`);
-  if (args.length === 0 || (args.length === 1 && args[0] === "--validate")) {
-    process.exit(0);
+
+  const singleRunPath = getArg("--run");
+  if (singleRunPath) {
+    const run = loadJson<RunLogFile>(resolve(process.cwd(), singleRunPath));
+    const summary = summarizeRun(dataset, run);
+    printSummary(summary);
+    if (jsonOut) {
+      const outAbs = resolve(process.cwd(), jsonOut);
+      mkdirSync(dirname(outAbs), { recursive: true });
+      writeFileSync(outAbs, JSON.stringify({ dataset: dataset.dataset_name, summary }, null, 2) + "\n");
+    }
   }
-}
 
-const singleRunPath = getArg("--run");
-if (singleRunPath) {
-  const run = loadJson<RunLogFile>(resolve(process.cwd(), singleRunPath));
-  printSummary(summarizeRun(dataset, run));
-}
+  const basePath = getArg("--baseline");
+  const candPath = getArg("--candidate");
+  if (basePath && candPath) {
+    const baseRun = loadJson<RunLogFile>(resolve(process.cwd(), basePath));
+    const candRun = loadJson<RunLogFile>(resolve(process.cwd(), candPath));
+    const baseSummary = summarizeRun(dataset, baseRun);
+    const candSummary = summarizeRun(dataset, candRun);
+    printSummary(baseSummary);
+    printSummary(candSummary);
 
-const basePath = getArg("--baseline");
-const candPath = getArg("--candidate");
-if (basePath && candPath) {
-  const baseRun = loadJson<RunLogFile>(resolve(process.cwd(), basePath));
-  const candRun = loadJson<RunLogFile>(resolve(process.cwd(), candPath));
-  const baseSummary = summarizeRun(dataset, baseRun);
-  const candSummary = summarizeRun(dataset, candRun);
-  printSummary(baseSummary);
-  printSummary(candSummary);
-
-  const gate = evaluatePromotionGate(baseSummary, candSummary);
-  console.log("\n=== PROMOTION GATE VERDICT ===");
-  for (const line of gate.checks) console.log(`  ${line}`);
-  console.log(`OVERALL: ${gate.passed ? "PROMOTE" : "HOLD / REJECT"}`);
-  process.exit(gate.passed ? 0 : 2);
+    const gate = evaluatePromotionGate(baseSummary, candSummary);
+    console.log("\n=== PROMOTION GATE VERDICT ===");
+    for (const line of gate.checks) console.log(`  ${line}`);
+    console.log(`OVERALL: ${gate.passed ? "PROMOTE" : "HOLD / REJECT"}`);
+    if (jsonOut) {
+      const outAbs = resolve(process.cwd(), jsonOut);
+      mkdirSync(dirname(outAbs), { recursive: true });
+      writeFileSync(
+        outAbs,
+        JSON.stringify({ dataset: dataset.dataset_name, baseline: baseSummary, candidate: candSummary, gate }, null, 2) + "\n"
+      );
+    }
+    process.exit(gate.passed ? 0 : 2);
+  }
 }

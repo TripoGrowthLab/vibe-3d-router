@@ -2,7 +2,7 @@
 
 > **Code builds the world; Tripo creates the heroes.**
 
-An open-source Agent Skill (`vibe-3d-router`) and **30-case** blinded eval suite (8 quadrants) designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
+An open-source Agent Skill (`vibe-3d-router`) and **scalable blinded eval harness (v0.3: 30 core seeds → 150-case parametric matrix + live Mock Tripo MCP Server + multi-model runner)** designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -86,18 +86,29 @@ skills/
       normalization-checklist.md             # Three.js / Blender / 3D Print normalization code & checks
       chatgpt-prompt-snippet.md              # Drop-in compact prompt for ChatGPT / landing pages
 eval/
-  cases.json                                 # 30 blinded benchmark briefs & ground-truth assertions (v0.2)
+  cases.json                                 # 30 hand-crafted core seed briefs (8 quadrants)
+  matrix.ts                                  # Parametric matrix generator (30 -> 150 cases + Public/Holdout split)
+  mock-tripo-mcp.ts                          # Zero-dependency stdio Mock Tripo Studio MCP Server (20 tools + trace)
+  runner.ts                                  # Automated multi-model concurrent runner (codex / claude / dry-run)
   score.ts                                   # Bun deterministic scorer & promotion-gate CLI
   rubric.md                                  # Cross-vendor swap-tested blind judge protocol
+  generated/public-suite.json                # 79-case public benchmark bundle (30 core + 49 matrix)
   fixtures/                                  # Synthetic smoke fixtures for scorer self-checks
-  README.md                                  # How to run and extend the benchmark
+  README.md                                  # Eval harness guide and scaling workflow
 ```
 
-### Run the Eval Validator & Smoke Gate Check
+### Run the Eval Harness
 
 ```bash
+# Validate core (30) and public matrix (79) for zero blinding leaks
 bun eval/score.ts --validate
-bun eval/score.ts --baseline eval/fixtures/smoke-arm-b-official.json --candidate eval/fixtures/smoke-arm-c-router.json
+bun eval/score.ts --validate --cases eval/generated/public-suite.json
+
+# End-to-end harness dry-run (live stdio Mock Tripo MCP + trace scorer)
+bun eval/runner.ts --suite fast-core --dry-run
+
+# Live multi-turn MCP run with Codex (GPT-6.3 Astra) or Claude Code
+bun eval/runner.ts --suite fast-core --cases-filter C12,C25 --models codex:gpt-6.3-astra --arms arm_b_official,arm_c_router
 ```
 
 ---

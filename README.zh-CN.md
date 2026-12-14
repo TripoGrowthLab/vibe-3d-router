@@ -2,7 +2,7 @@
 
 > **Code builds the world; Tripo creates the heroes.（代码写世界，Tripo 造万物）**
 
-面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及 **30 题（8 象限）** 盲评评测集，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
+面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及**可扩展盲评基建（v0.3：30 核心种子 → 150 题参数化矩阵 + 本地 Mock Tripo MCP Server + 多模型并发 Runner）**，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -54,11 +54,18 @@ npx skills add TripoGrowthLab/vibe-3d-router
 
 ---
 
-## 复现评测校验
+## 复现评测与可扩展 Harness（v0.3）
 
 ```bash
+# 校验 30 题核心集与 79 题公开矩阵（0 盲化泄露）
 bun eval/score.ts --validate
-bun eval/score.ts --baseline eval/fixtures/smoke-arm-b-official.json --candidate eval/fixtures/smoke-arm-c-router.json
+bun eval/score.ts --validate --cases eval/generated/public-suite.json
+
+# 零成本端到端联调（启动本地 stdio Mock Tripo MCP + 轨迹落盘 + 自动打分）
+bun eval/runner.ts --suite fast-core --dry-run
+
+# 真身多轮 MCP 实测（支持 codex / claude 多模型并发对照）
+bun eval/runner.ts --suite fast-core --cases-filter C12,C25 --models codex:gpt-6.3-astra --arms arm_b_official,arm_c_router
 ```
 
 ## License
