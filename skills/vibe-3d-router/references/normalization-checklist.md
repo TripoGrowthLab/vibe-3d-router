@@ -50,8 +50,9 @@ export function normalizeAsset(
 - **Hero character / vehicle**: `<= 60k–100k` triangles, `<= 2K` textures (`KTX2` / compressed WebP when shipping publicly).
 - **Repeated props**: generate 1 unique mesh and render via `THREE.InstancedMesh`.
 
-## 2. Blender Delivery & Meshopt Check
+## 2. Blender / Maya DCC Handoff & Meshopt Check
 - Preferred export for Blender with textures: `tripo_export_model` with `format: "fbx"`, `fbx_preset: "blender"`, `texture_packaging: "embedded"`.
+- Even for **import-then-export DCC pipelines** (`tripo_create_model_upload_grant` → `tripo_import_model` → texture/rig/retarget → FBX export), verify all 4 checks on re-import: real-world metric scale, ground contact at `z_min = 0` (Blender Z-up), consistent forward facing, and embedded textures + armature animation playback.
 - If importing GLB into a Blender version without `EXT_meshopt_compression` support, decode a copy first:
   ```bash
   gltf-transform copy model_meshopt.glb model_decoded.glb
