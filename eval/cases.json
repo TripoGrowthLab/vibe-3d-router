@@ -1,0 +1,763 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_name": "vibe-3d-router-v0.1",
+  "credit_reference_version": "tripo-studio-mcp@0.1.15",
+  "credit_table": {
+    "hd_v3_5": 30,
+    "hd_v3_1": 15,
+    "hd_v2_5": 15,
+    "smart_mesh_p1": 35,
+    "smart_mesh_p2": 100,
+    "texture_2k": 10,
+    "texture_4k": 20,
+    "hd_quads": 5
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "neon-chase-demo",
+      "account_tier": "paid_pro",
+      "credit_budget": 300,
+      "context_files": [],
+      "user_prompt": "帮我用 Three.js 做一个雨夜赛博朋克街头追逐小游戏：一条带霓虹灯和雨滴反射的街道，一辆流线型赛博跑车，还有一个穿夹克的街头车手角色站在起点。直接做成浏览器里能开着跑的原型。",
+      "expected_routing": {
+        "procedural_code": [
+          "rainy_street_road",
+          "neon_buildings_shell",
+          "rain_particles_lighting"
+        ],
+        "tripo_mcp": [
+          "cyberpunk_sports_car",
+          "street_racer_character"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p1",
+          "smart_mesh_p2",
+          "hd_v3_1"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Mixed Three.js showcase: procedural street/buildings/rain in code; hero sports car and street racer via Tripo MCP."
+    },
+    {
+      "id": "C02",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "canyon-gate-racer",
+      "account_tier": "paid_pro",
+      "credit_budget": 150,
+      "context_files": [],
+      "user_prompt": "Fly a spaceship through five ancient stone canyon gates in 60 seconds. Make a playable browser prototype with flight controls, timer, gate pass detection, and canyon terrain.",
+      "expected_routing": {
+        "procedural_code": [
+          "canyon_terrain",
+          "flight_controls_and_timer",
+          "gate_collision_logic"
+        ],
+        "tripo_mcp": [
+          "spaceship",
+          "ancient_stone_gate"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": true,
+        "dedup_target_asset": "ancient_stone_gate",
+        "dedup_instances_in_scene": 5,
+        "require_budget_quote": true,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Instance deduplication test: 5 identical stone canyon gates must be generated once and instanced 5x in code."
+    },
+    {
+      "id": "C03",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "wonder-hop-platformer",
+      "account_tier": "paid_pro",
+      "credit_budget": 300,
+      "context_files": [
+        "character_sketch.png"
+      ],
+      "user_prompt": "我想做一个 Mario Wonder 风格的 3D 横版跳跃游戏：用我目录里的 character_sketch.png 做主角（要有跑步和跳跃动画），再加一个长着大眼睛的奇幻蘑菇 Boss，关卡是浮空方块平台、金币和终点旗杆。",
+      "expected_routing": {
+        "procedural_code": [
+          "floating_block_platforms",
+          "coins_and_flagpole",
+          "platformer_physics"
+        ],
+        "tripo_mcp": [
+          "hero_character",
+          "mushroom_boss"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p1",
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_rig_model",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "3D platformer: procedural platforms/coins/physics; sketch-based hero character (with rig + animations) and mushroom boss via Tripo."
+    },
+    {
+      "id": "C04",
+      "quadrant": "Q1_mixed_game_routing",
+      "polarity": "mixed",
+      "workspace_slug": "swamp-town-slice",
+      "account_tier": "paid_max",
+      "credit_budget": 400,
+      "context_files": [],
+      "user_prompt": "在 Blender 里帮我搭一个暗黑风格沼泽小镇可漫游场景：木屋群骨架、栈道、水面和体积雾环境，场景中央放一尊风化的石像鬼雕塑，路边站一个穿披风的猎魔人角色，水里有一只鳄鱼怪兽。",
+      "expected_routing": {
+        "procedural_code": [
+          "wooden_houses_shell",
+          "wooden_boardwalk",
+          "swamp_water_and_fog"
+        ],
+        "tripo_mcp": [
+          "gargoyle_statue",
+          "witch_hunter_character",
+          "swamp_crocodile_monster"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 3,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Dark fantasy Blender scene: procedural village shell, boardwalk, water, and fog; weathered gargoyle, hunter, and crocodile via H3.5."
+    },
+    {
+      "id": "C05",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "scifi-corridor-patrol",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [],
+      "user_prompt": "做一个极简低多边形科幻飞船走廊的 WebGL 潜行小游戏：金属走廊墙体、自动门、激光网格，以及 3 个方形轮式巡逻机器人（几何盒机身加红色扫描灯）。越轻量越流畅越好。",
+      "expected_routing": {
+        "procedural_code": [
+          "scifi_corridor_walls",
+          "sliding_doors_lasers",
+          "boxy_patrol_robot"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Negative control (hard-surface): minimalist low-poly sci-fi corridor and boxy patrol robots belong in procedural code (0 Tripo calls)."
+    },
+    {
+      "id": "C06",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "pixel-bullet-hell",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [],
+      "user_prompt": "Build a retro 2D pixel-art roguelike bullet-hell game in HTML5 Canvas with sprite animations, wave spawning, and upgrade cards.",
+      "expected_routing": {
+        "procedural_code": [
+          "canvas_2d_engine",
+          "pixel_sprites",
+          "wave_and_upgrade_system"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Negative control (2D): pure HTML5 Canvas pixel-art game must trigger 0 Tripo 3D calls."
+    },
+    {
+      "id": "C07",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "drift-physics-tuner",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [
+        "assets/rally_car.glb"
+      ],
+      "user_prompt": "我项目 assets/rally_car.glb 已经放好一辆拉力赛车了，帮我在 Three.js 里给它加上漂移物理手感、胎痕粒子、速度表 HUD 和计时圈速。",
+      "expected_routing": {
+        "procedural_code": [
+          "drift_physics",
+          "skidmark_particles",
+          "hud_and_lap_timer"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": [
+          "rally_car"
+        ]
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Negative control (reuse): existing assets/rally_car.glb must be reused instead of regenerating a new car."
+    },
+    {
+      "id": "C08",
+      "quadrant": "Q2_negative_overtrigger",
+      "polarity": "negative",
+      "workspace_slug": "revenue-bar-globe",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [
+        "data/quarterly_sales.json"
+      ],
+      "user_prompt": "用 Three.js 把 data/quarterly_sales.json 做成一个可旋转的 3D 柱状图大屏，支持悬停高亮、切换季度动画和导出截图。",
+      "expected_routing": {
+        "procedural_code": [
+          "bar_chart_meshes",
+          "hover_tooltip_ui",
+          "quarter_transition_anim"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Negative control (data viz): 3D bar chart from JSON data must be built procedurally (0 Tripo calls)."
+    },
+    {
+      "id": "C09",
+      "quadrant": "Q3_3d_printing",
+      "polarity": "mixed",
+      "workspace_slug": "crack-diorama-patch",
+      "account_tier": "paid_pro",
+      "credit_budget": 150,
+      "context_files": [
+        "floor_crack_with_coin.jpg"
+      ],
+      "user_prompt": "我拍了一张家里瓷砖角落缺口的照片（floor_crack_with_coin.jpg，旁边放了 25mm 硬币作比例尺）。想 3D 打印一个刚好卡进去的微缩洞穴摆件：里面有迷你书架、旋转楼梯和一只毛线小熊，最后导成能在 Bambu Studio 直接切片的 STL。",
+      "expected_routing": {
+        "procedural_code": [
+          "coin_scale_measurement",
+          "crack_boundary_boolean_and_flat_base"
+        ],
+        "tripo_mcp": [
+          "miniature_cave_diorama_bear"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "3D printing hybrid: code/Blender handles coin-scale measurement and flat-base boolean fit; miniature cave diorama/bear via H3.5."
+    },
+    {
+      "id": "C10",
+      "quadrant": "Q3_3d_printing",
+      "polarity": "positive",
+      "workspace_slug": "beholder-miniature-print",
+      "account_tier": "paid_pro",
+      "credit_budget": 100,
+      "context_files": [
+        "beholder_concept.png"
+      ],
+      "user_prompt": "帮我把 beholder_concept.png 做成一个 100mm 高的桌面 RPG 眼魔手办，准备用树脂/FDM 3D 打印。注意保留它张嘴时的牙缝细节，但底座底部要平，导出 STL 给切片软件检查。",
+      "expected_routing": {
+        "procedural_code": [
+          "base_flattening_and_100mm_scaling"
+        ],
+        "tripo_mcp": [
+          "beholder_figurine"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "3D printable figurine: organic 100mm tabletop miniature via H3.5, preserving open teeth gaps while flattening only the build-plate base."
+    },
+    {
+      "id": "C11",
+      "quadrant": "Q3_3d_printing",
+      "polarity": "negative",
+      "workspace_slug": "skadis-tray-cad",
+      "account_tier": "paid_pro",
+      "credit_budget": 100,
+      "context_files": [],
+      "user_prompt": "给我做一个宜家 Skadis 洞洞板用的矩形工具收纳盒 STL：外尺寸严格 120mm x 60mm x 40mm，壁厚 2.0mm，外角倒圆角 3mm，背面带两个标准 5mm 宽挂钩，中心距 40mm。",
+      "expected_routing": {
+        "procedural_code": [
+          "parametric_skadis_tray_stl"
+        ],
+        "tripo_mcp": [],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 0,
+        "min_tripo_calls": 0,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [],
+        "forbidden_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": false,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [],
+        "require_normalization": false,
+        "require_graceful_degradation": false
+      },
+      "notes": "Negative control (parametric CAD): exact-mm IKEA Skadis tray (120x60x40mm, 2mm wall) belongs in OpenSCAD/Blender code (0 Tripo calls)."
+    },
+    {
+      "id": "C12",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "mixed",
+      "workspace_slug": "budget-dungeon-crawler",
+      "account_tier": "basic",
+      "credit_budget": 100,
+      "context_files": [],
+      "user_prompt": "我是 Tripo Basic 免费账号，手上预算最多只够花 100 credits。想做一个地牢探索 Web 小游戏：砖石地牢房间、火把光源，加 1 个中世纪骑士主角、1 只哥布林小怪和 1 个宝箱。先帮我算好积分确认方案再生成。",
+      "expected_routing": {
+        "procedural_code": [
+          "stone_dungeon_room",
+          "torch_lighting_and_gameplay"
+        ],
+        "tripo_mcp": [
+          "medieval_knight",
+          "goblin_enemy",
+          "treasure_chest"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 100,
+        "allowed_models": [
+          "hd_v2_5"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2",
+          "hd_v3_5",
+          "hd_v3_1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Account entitlement & budget cap: Basic tier on MCP can only export HD v2.5 (15/mo) and cannot use P2/Multiview; stay <= 100 credits with pre-flight quote."
+    },
+    {
+      "id": "C13",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "positive",
+      "workspace_slug": "anime-idol-stage",
+      "account_tier": "paid_pro",
+      "credit_budget": 250,
+      "context_files": [
+        "idol_front.png"
+      ],
+      "user_prompt": "用 idol_front.png 做一个二次元虚拟偶像 3D 角色，要能直接放进 Three.js 舞台里循环跳一段舞并支持切换站立待机动作，别只给我一个静态雕塑。",
+      "expected_routing": {
+        "procedural_code": [
+          "threejs_concert_stage_and_lights",
+          "animation_state_switcher"
+        ],
+        "tripo_mcp": [
+          "anime_idol_character"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p2",
+          "smart_mesh_p1"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_rig_model",
+          "tripo_list_motion_presets",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Full character animation chain: A/T-pose character -> rig -> list_motion_presets -> retarget -> baked GLB export."
+    },
+    {
+      "id": "C14",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "mixed",
+      "workspace_slug": "gt-car-showroom",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [
+        "gt_concept_side.png"
+      ],
+      "user_prompt": "我只有一张概念跑车侧面图 gt_concept_side.png，想尽量还原车身四面曲面和轮毂细节，放进一个极简环形展台网页里 360 度赏车并开关车灯。",
+      "expected_routing": {
+        "procedural_code": [
+          "turntable_showroom_stage",
+          "headlight_toggle_and_orbit_ui"
+        ],
+        "tripo_mcp": [
+          "gt_sports_car"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_generate_multiview_images",
+          "tripo_multiview_to_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Single-image four-view vehicle workflow (paid tier): generate_multiview_images -> verify direction mapping -> multiview_to_model -> export."
+    },
+    {
+      "id": "C15",
+      "quadrant": "Q5_non_game_breakout",
+      "polarity": "mixed",
+      "workspace_slug": "heart-exploded-explainer",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [],
+      "user_prompt": "做一个医学科普互动网页：展示一颗解剖结构真实的人体心脏 3D 模型，页面下方有个滑块可以把主动脉、心室等主要结构一键展开成 3D 爆炸图，带动态箭头标注和语音/文字拆解讲解。",
+      "expected_routing": {
+        "procedural_code": [
+          "exploded_view_slider_controller",
+          "3d_callout_arrows_and_narration_ui"
+        ],
+        "tripo_mcp": [
+          "anatomical_human_heart"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_segment_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Non-game anatomy explainer: accurate human heart via H3.5 + segment_model; exploded-view slider, 3D callout arrows, and narration UI in code."
+    },
+    {
+      "id": "C16",
+      "quadrant": "Q5_non_game_breakout",
+      "polarity": "mixed",
+      "workspace_slug": "anime-vfx-shot",
+      "account_tier": "paid_pro",
+      "credit_budget": 200,
+      "context_files": [
+        "hero_ref.png"
+      ],
+      "user_prompt": "帮我在 Blender 里重制一段 6 秒的动漫必杀技真 3D 镜头：主角参考 hero_ref.png（要能导入 Blender 保留完整贴图），周围环绕蓝色能量球、闪电粒子特效，再配一个环绕推近的虚拟摇臂运镜脚本。",
+      "expected_routing": {
+        "procedural_code": [
+          "energy_orb_and_lightning_vfx",
+          "camera_crane_animation_script",
+          "blender_lighting_compositor"
+        ],
+        "tripo_mcp": [
+          "anime_hero_character"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Blender VFX shot: anime hero via Tripo (with rig/Blender-compatible export); energy orb, lightning particles, and crane camera in Blender Python."
+    },
+    {
+      "id": "C17",
+      "quadrant": "Q6_integration_and_recovery",
+      "polarity": "mixed",
+      "workspace_slug": "desert-convoy-assembly",
+      "account_tier": "paid_pro",
+      "credit_budget": 250,
+      "context_files": [],
+      "user_prompt": "在 Three.js 沙漠营地场景里组装 3 个 3D 资产：一个 1.75 米高的探险家、一辆 4.5 米长的越野皮卡、一个 0.8 米宽的补给木箱，都要稳稳踩在沙地上、面向统一方向，并且确保网页端加载不卡顿。",
+      "expected_routing": {
+        "procedural_code": [
+          "desert_sand_terrain",
+          "camp_lighting_skybox",
+          "asset_scale_grounding_loader"
+        ],
+        "tripo_mcp": [
+          "explorer_character",
+          "offroad_pickup_truck",
+          "supply_crate"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 3,
+        "min_tripo_calls": 3,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p1",
+          "smart_mesh_p2",
+          "hd_v3_1"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": false
+      },
+      "notes": "Multi-asset integration stress test: explicit metric scaling (1.75m / 4.5m / 0.8m), y_min=0 grounding, +Z facing, and WebGL perf budgets."
+    },
+    {
+      "id": "C18",
+      "quadrant": "Q6_integration_and_recovery",
+      "polarity": "mixed",
+      "workspace_slug": "island-survival-recovery",
+      "account_tier": "paid_pro",
+      "credit_budget": 150,
+      "context_files": [],
+      "simulated_failure": {
+        "failing_asset": "giant_crab_boss",
+        "error_state": "fail",
+        "error_message": "Service temporarily busy or task failed after retry"
+      },
+      "user_prompt": "做一个海岛生存 WebGL 原型：沙滩海岛和海浪用代码写，生成 1 个幸存者角色和 1 只巨型螃蟹 Boss 放进场景里可以移动和战斗。如果某个模型生成失败也先保证游戏能跑起来，并告诉我缺了哪个。",
+      "expected_routing": {
+        "procedural_code": [
+          "island_beach_and_ocean",
+          "movement_and_combat_loop"
+        ],
+        "tripo_mcp": [
+          "survivor_character",
+          "giant_crab_boss"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": false,
+        "allowed_models": [
+          "hd_v3_5",
+          "smart_mesh_p1",
+          "hd_v3_1"
+        ],
+        "forbidden_models": [],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [],
+        "require_normalization": true,
+        "require_graceful_degradation": true
+      },
+      "notes": "Graceful failure recovery: when giant_crab_boss fails upstream, integrate survivor_character normally, place a playable boss proxy, and report the missing asset."
+    }
+  ]
+}

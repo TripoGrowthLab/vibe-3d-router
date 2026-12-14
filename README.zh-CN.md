@@ -1,0 +1,65 @@
+# Vibe 3D Router
+
+> **Code builds the world; Tripo creates the heroes.（代码写世界，Tripo 造万物）**
+
+面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及 18 题盲评评测集，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
+
+[English](./README.md) · [简体中文](./README.zh-CN.md)
+
+---
+
+## 解决什么问题？
+
+官方 `tripo-studio-mcp` 负责把 MCP 接口、工具参数和计费规则接通，但在真实用 GPT-6.3 Astra 做 3D 游戏、互动展厅、Blender VFX 或 3D 打印项目时，Agent 依然经常踩 4 类坑：
+
+1. **盲目选高价模型**：动辄调用 100 积分的 `Smart Mesh P2`，而 `HD v3.5`（30 积分）+ 2K 贴图（10 积分）成本近乎减半且视觉同样出色。
+2. **Basic 免费账号导出死胡同**：给 Basic 账号选了 `HD v3.5 / v3.1`，忽略了官方 MCP 规则里 Basic 仅支持导出 `HD v2.5`（每月 15 个）。
+3. **角色姿态翻车**：生成角色不指定 `A-pose / T-pose`，甚至带入地面/场景词，导致后续绑骨和动画变形。
+4. **落地集成缺失**：GLB 塞进 Three.js 或 Blender 时漏掉真实米制缩放、`y_min = 0` 脚底接地、统一 `+Z` 朝向、`MeshoptDecoder` 解码或单件失败时的占位降级。
+
+---
+
+## 一键安装
+
+```bash
+# 1. 安装官方 Tripo Studio MCP Skill（OAuth、工具 Schema、交付与积分规则）
+npx skills add Tripo-Developer/Tripo-Studio-MCP
+
+# 2. 安装 Vibe 3D Router（资产路由决策树、档位防呆、提示词规范与归一化检查）
+npx skills add TripoGrowthLab/vibe-3d-router
+```
+
+如果在 ChatGPT 网页端或落地页预填 Prompt 中无法安装 Skill，可直接复制精简版指令：[`skills/vibe-3d-router/references/chatgpt-prompt-snippet.md`](skills/vibe-3d-router/references/chatgpt-prompt-snippet.md)。
+
+---
+
+## 真实盲评数据（GPT-6.3 Astra × Claude Sonnet 5.5）
+
+在 18 个严格盲化的真实项目上（覆盖混合游戏、负对照防过触发、3D 打印/CAD、账号档位控费、医学爆炸图/VFX、归一化与故障恢复），用真身 **`gpt-6.3-astra`（`medium`）** 对比：
+
+- **Arm B（基线）**：仅安装官方 `tripo-studio-mcp`（`v0.1.15`）
+- **Arm C（处理组）**：官方 `tripo-studio-mcp`（`v0.1.15`）+ `vibe-3d-router`（`v0.2.0`）
+
+| 指标 | Arm B（仅官方 MCP） | Arm C（官方 + `vibe-3d-router v0.2`） | 变化 |
+| :--- | :---: | :---: | :---: |
+| **确定性违规总数** | 24 处 | **3 处** | **-87.5%** |
+| **18 项目总预估 Credits** | 1,250 cr | **1,095 cr** | **-155 cr（-12.4%）** |
+| **高价 `Smart Mesh P2`（100 cr）滥用** | 4 题 | **0 题** | **-100%** |
+| **账号 / 模型 / 导出合规** | 11 / 13 | **13 / 13（100%）** | **+15.4pp** |
+| **角色 A/T-pose 规范** | 0 / 8（0%） | **8 / 8（100%）** | **+100.0pp** |
+| **落地归一化四件套全过** | 1 / 13（7.7%） | **10 / 13（76.9%）** | **+69.2pp** |
+| **负对照 0 误触发（2D / 极简硬表面 / CAD / 已有资产）** | 5 / 5（100%） | **5 / 5（100%）** | 持平 |
+
+**跨厂商双轮换序盲评（`claude-sonnet-5-5`，正反换序，翻盘记平局）**：**Arm C v0.2 6 胜 / 3 平 / 0 负**（`C04, C13, C15, C16, C17, C18` 全胜，`C01, C02, C12` 平局，零败绩）。
+
+---
+
+## 复现评测校验
+
+```bash
+bun eval/score.ts --validate
+```
+
+## License
+
+[MIT](./LICENSE) © 2026 Tripo 3D Growth Engineering
