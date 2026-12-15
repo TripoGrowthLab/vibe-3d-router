@@ -2,7 +2,8 @@
 
 > **Code builds the world; Tripo creates the heroes.**  
 > **Live Showcases Built With This Pattern**:
-> - **Museum Explainer 2.0 (Flagship)**: [Tyrannosaurus rex Fossil Skull — Split Curtain & Clay Geometry Compare](https://astra-trex-explainer.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-trex-explainer))
+> - **Fine Art Gallery (Flagship)**: [Kintsugi Automaton — Split Curtain & Macro Clockwork Gallery](https://astra-kintsugi-bust.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-kintsugi-bust))
+> - **Museum Explainer 2.0**: [Tyrannosaurus rex Fossil Skull — Split Curtain & Clay Geometry Compare](https://astra-trex-explainer.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-trex-explainer))
 > - **Anatomy Explainer**: [Human Heart & Brain 3D Exploded Explainer](https://astra-heart-explainer.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-heart-explainer))
 
 An open-source Agent Skill (`vibe-3d-router`) and **scalable blinded eval harness (v0.3: 30 core seeds → 150-case parametric matrix + live Mock Tripo MCP Server + multi-model runner)** designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.

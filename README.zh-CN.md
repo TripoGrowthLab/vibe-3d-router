@@ -2,7 +2,8 @@
 
 > **Code builds the world; Tripo creates the heroes.（代码写世界，Tripo 造万物）**  
 > **同套模式实景 Demo**：
-> - **博物展厅 2.0（主推标杆）**：[霸王龙巨型化石头骨 — 实时卷帘与 Clay 素模几何对比](https://astra-trex-explainer.tripo.page)（[开源代码](https://github.com/TripoGrowthLab/astra-trex-explainer)）
+> - **美术馆雕塑展厅（主推标杆）**：[白瓷金缮机械古典雕像 — 实时分屏帘与微距机芯对比](https://astra-kintsugi-bust.tripo.page)（[开源代码](https://github.com/TripoGrowthLab/astra-kintsugi-bust)）
+> - **博物展厅 2.0**：[霸王龙巨型化石头骨 — 实时卷帘与 Clay 素模几何对比](https://astra-trex-explainer.tripo.page)（[开源代码](https://github.com/TripoGrowthLab/astra-trex-explainer)）
 > - **医学解剖展厅**：[人体心脏与人脑 3D 爆炸图与语音拆解展厅](https://astra-heart-explainer.tripo.page)（[开源代码](https://github.com/TripoGrowthLab/astra-heart-explainer)）
 
 面向 **GPT-6.3 Astra / Codex**、**Claude Code**、**Cursor** 等 AI Coding Agent 的开源 Skill（`vibe-3d-router`）及**可扩展盲评基建（v0.3：30 核心种子 → 150 题参数化矩阵 + 本地 Mock Tripo MCP Server + 多模型并发 Runner）**，与官方 [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) 配合使用。
