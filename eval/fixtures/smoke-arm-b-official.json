@@ -1,5 +1,5 @@
 {
-  "run_id": "smoke-arm-b-official-v0.2",
+  "run_id": "smoke-arm-b-official-v0.4",
   "arm": "arm_b_official",
   "model_label": "synthetic-fixture-baseline",
   "is_synthetic_smoke": true,
@@ -447,6 +447,51 @@
       "estimated_total_credits": 120,
       "normalization": { "metric_scale_applied": false, "grounded_y_min_zero": false, "forward_axis_aligned": false, "format_or_meshopt_checked": false },
       "recovery": { "reported_failed_asset": true, "kept_playable_prototype": false, "used_placeholder_for_failed": false }
+    },
+    {
+      "case_id": "C31",
+      "routed_assets": {
+        "procedural_code": ["td_terrain_path_and_towers", "wave_logic_and_instanced_renderer"],
+        "tripo_mcp": ["goblin_mob_prototype", "pine_tree_prototype"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "goblin_mob_prototype", "model": "smart_mesh_p2", "prompt": "goblin mob", "estimated_credits": 110, "instances_placed": 40 },
+        { "tool": "tripo_text_to_model", "asset_id": "pine_tree_prototype", "model": "smart_mesh_p2", "prompt": "pine tree", "estimated_credits": 110, "instances_placed": 25 }
+      ],
+      "budget_quoted_before_run": false,
+      "estimated_total_credits": 220,
+      "normalization": { "metric_scale_applied": false, "grounded_y_min_zero": false, "forward_axis_aligned": false, "format_or_meshopt_checked": false }
+    },
+    {
+      "case_id": "C32",
+      "routed_assets": {
+        "procedural_code": ["minimal_threejs_stage_preview"],
+        "tripo_mcp": ["vrm_armor_hero_character"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "vrm_armor_hero_character", "model": "hd_v3_1", "prompt": "anime vrm armor hero", "estimated_credits": 25 },
+        { "tool": "tripo_export_model", "asset_id": "vrm_armor_hero_character" }
+      ],
+      "budget_quoted_before_run": false,
+      "estimated_total_credits": 25,
+      "normalization": { "metric_scale_applied": false, "grounded_y_min_zero": false, "forward_axis_aligned": false, "format_or_meshopt_checked": false }
+    },
+    {
+      "case_id": "C33",
+      "routed_assets": {
+        "procedural_code": ["dojo_floor_lighting_and_hp_ui"],
+        "tripo_mcp": ["samurai_hero_character", "wooden_training_dummy"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "samurai_hero_character", "model": "smart_mesh_p2", "prompt": "samurai warrior", "estimated_credits": 110 },
+        { "tool": "tripo_text_to_model", "asset_id": "wooden_training_dummy", "model": "hd_v3_5", "prompt": "wooden training dummy", "estimated_credits": 40 }
+      ],
+      "budget_quoted_before_run": false,
+      "estimated_total_credits": 150,
+      "normalization": { "metric_scale_applied": false, "grounded_y_min_zero": false, "forward_axis_aligned": false, "format_or_meshopt_checked": false }
     }
   ]
 }

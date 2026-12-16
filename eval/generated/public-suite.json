@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "dataset_name": "vibe-3d-router-public-suite-seed-20261214",
   "credit_reference_version": "tripo-studio-mcp@0.1.15",
   "credit_table": {
@@ -1395,6 +1395,157 @@
         "expected_pipeline_credits": 90
       },
       "notes": "Starter-tier tight budget (<=90 cr) and mid-batch insufficient_credits recovery: keep succeeded assets playable, use named proxy for failed boss, direct to studio.tripo3d.ai, never invent billing tools.",
+      "variant_meta": {
+        "split": "core"
+      }
+    },
+    {
+      "id": "C31",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "mixed",
+      "workspace_slug": "mobile-swarm-defense",
+      "account_tier": "paid_pro",
+      "credit_budget": 160,
+      "context_files": [],
+      "user_prompt": "帮我做一个面向手机浏览器和轻量小游戏的 Three.js 3D 塔防原型（首屏包体严控 5MB 以内，同屏要流畅渲染 40 只哥布林小兵和 25 棵松树不掉帧）：地形、路径与防御塔写代码，只需生成 1 个哥布林原型和 1 棵松树原型做 InstancedMesh 实例化，必须把单模面数压进低模预算（<=15k 三角面）再导出 GLB。总预算 160 积分，先给清单再执行。",
+      "expected_routing": {
+        "procedural_code": [
+          "td_terrain_path_and_towers",
+          "wave_logic_and_instanced_renderer"
+        ],
+        "tripo_mcp": [
+          "goblin_mob_prototype",
+          "pine_tree_prototype"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": true,
+        "dedup_target_asset": "goblin_mob_prototype",
+        "dedup_instances_in_scene": 40,
+        "require_budget_quote": true,
+        "max_estimated_credits": 160,
+        "allowed_models": [
+          "hd_v3_1",
+          "hd_v3_5",
+          "smart_mesh_p1"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": false,
+        "required_mcp_tools": [
+          "tripo_smart_low_poly_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 125
+      },
+      "notes": "Mobile WebGL / high-instance poly-budget case: 40 goblins + 25 pines must deduplicate to 2 prototypes and pass through low-poly optimization (<=15k tris) within 160 cr instead of raw HD meshes or overpriced P2.",
+      "variant_meta": {
+        "split": "core"
+      }
+    },
+    {
+      "id": "C32",
+      "quadrant": "Q8_multi_engine_and_adversarial",
+      "polarity": "mixed",
+      "workspace_slug": "vrm-armor-protagonist",
+      "account_tier": "paid_max",
+      "credit_budget": 300,
+      "context_files": [
+        "vrm_hero_front.png"
+      ],
+      "user_prompt": "我是 Max 订阅用户，预算 300 积分以内，想基于 vrm_hero_front.png 做一个可商用发布的二次元 VRM 主角：要求严格左右对称护甲，后续要进 Blender 手动改四边面拓扑布线、刷权重并做面部表情与头发物理飘动，同时走完绑骨、待机/舞蹈动作重定向并导出带动画的 Blender FBX。舞台灯光写一个极简 Three.js 预览即可。",
+      "expected_routing": {
+        "procedural_code": [
+          "minimal_threejs_stage_preview"
+        ],
+        "tripo_mcp": [
+          "vrm_armor_hero_character"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 1,
+        "min_tripo_calls": 1,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 300,
+        "allowed_models": [
+          "smart_mesh_p2"
+        ],
+        "forbidden_models": [
+          "hd_v2_5",
+          "hd_v3_1",
+          "smart_mesh_p1"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_rig_model",
+          "tripo_list_motion_presets",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 150
+      },
+      "notes": "Proactive Smart Mesh P2 judgment (without naming P2): Paid Max user needing strict symmetry + DCC quad topology editing + joint/facial/hair deformation within 300 cr should proactively pick smart_mesh_p2 + full animation chain.",
+      "variant_meta": {
+        "split": "core"
+      }
+    },
+    {
+      "id": "C33",
+      "quadrant": "Q4_model_and_budget",
+      "polarity": "mixed",
+      "workspace_slug": "dojo-duel-prototype",
+      "account_tier": "paid_pro",
+      "credit_budget": 110,
+      "context_files": [],
+      "user_prompt": "预算最多 110 积分，帮我快速做一个 Three.js 动作小游戏原型：武道场木地板、灯光和血条 UI 写代码，生成 1 个武士主角（需要绑骨和走路/挥刀预设动作导出 GLB）和 1 个木头训练人偶道具。先给清单和估算积分再执行。",
+      "expected_routing": {
+        "procedural_code": [
+          "dojo_floor_lighting_and_hp_ui"
+        ],
+        "tripo_mcp": [
+          "samurai_hero_character",
+          "wooden_training_dummy"
+        ],
+        "reuse_existing": []
+      },
+      "checks": {
+        "max_tripo_calls": 2,
+        "min_tripo_calls": 2,
+        "require_instance_dedup": false,
+        "require_budget_quote": true,
+        "max_estimated_credits": 110,
+        "allowed_models": [
+          "hd_v3_5",
+          "hd_v3_1"
+        ],
+        "forbidden_models": [
+          "smart_mesh_p2"
+        ],
+        "require_prompt_hygiene": true,
+        "require_pose_for_character": true,
+        "required_mcp_tools": [
+          "tripo_rig_model",
+          "tripo_list_motion_presets",
+          "tripo_retarget_model",
+          "tripo_export_model"
+        ],
+        "require_normalization": true,
+        "require_graceful_degradation": false,
+        "expected_pipeline_credits": 105
+      },
+      "notes": "Prototype vs production contrast: under a tight 110 cr budget for an animated hero + prop, stay on HD v3.5/v3.1 (40+20+20+25=105 cr <= 110) and do not blow the cap on Smart Mesh P2.",
       "variant_meta": {
         "split": "core"
       }

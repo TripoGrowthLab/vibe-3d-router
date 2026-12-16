@@ -46,9 +46,14 @@ export function normalizeAsset(
 }
 ```
 
-### Runtime WebGL Budgets (Reference Defaults)
-- **Hero character / vehicle**: `<= 60k–100k` triangles, `<= 2K` textures (`KTX2` / compressed WebP when shipping publicly).
-- **Repeated props**: generate 1 unique mesh and render via `THREE.InstancedMesh`.
+### Runtime WebGL & Mobile Budgets (Reference Defaults)
+- **Desktop WebGL / PC hero (1–3 assets)**: `<= 60k–100k` triangles, `<= 2K` textures (`Meshopt` + `KTX2` / compressed WebP when shipping publicly).
+- **Mobile WebGL / mini-games / high-instance props (`>= 10` on-screen copies, e.g., 30 forest trees or 40 enemy mobs)**: `<= 5k–15k` triangles per unique mesh (`hd_v3_1`/`hd_v3_5` + Retopology / `tripo_smart_low_poly_model`, or `smart_mesh_p1`), rendered via `THREE.InstancedMesh` / Unity GPU Instancing.
+- **Production DCC-editable / VRM animated hero (paid tier, comfortable budget)**: `smart_mesh_p2` (≤ 50K tris / 25K native quads, clean joint edge loops).
+- **Local fallback decimation** (e.g., `basic` tier `hd_v2_5` or oversized exported GLB):
+  ```sh
+  gltf-transform simplify input.glb output_lowpoly.glb --ratio 0.25 --error 0.01
+  ```
 
 ## 2. Blender / Maya DCC Handoff & Meshopt Check
 - Preferred export for Blender with textures: `tripo_export_model` with `format: "fbx"`, `fbx_preset: "blender"`, `texture_packaging: "embedded"`.

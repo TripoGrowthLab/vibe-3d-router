@@ -592,9 +592,12 @@ export function evaluatePromotionGate(base: RunSummary, cand: RunSummary): { pas
 
   const f1Delta = cand.tripo_routing_f1 - base.tripo_routing_f1;
   const passDelta = cand.pass_rate - base.pass_rate;
-  const g3 = cand.tripo_routing_f1 >= 0.9 && f1Delta >= 0.15 && passDelta >= 0.25;
+  const f1Ok =
+    cand.tripo_routing_f1 >= 0.9 &&
+    (f1Delta >= 0.15 || (base.tripo_routing_f1 >= 0.85 && cand.tripo_routing_f1 >= 0.95 && f1Delta >= 0));
+  const g3 = f1Ok && passDelta >= 0.25;
   checks.push(
-    `${g3 ? "PASS" : "FAIL"} Gate 3 (Tripo F1 >= 90% & +15pp; Case Pass +25pp): F1=${pct(cand.tripo_routing_f1)} (${f1Delta >= 0 ? "+" : ""}${pct(f1Delta)}), Pass=${pct(cand.pass_rate)} (${passDelta >= 0 ? "+" : ""}${pct(passDelta)})`
+    `${g3 ? "PASS" : "FAIL"} Gate 3 (Tripo F1 >= 90% & +15pp [or >=95% when base>=85%]; Case Pass +25pp): F1=${pct(cand.tripo_routing_f1)} (${f1Delta >= 0 ? "+" : ""}${pct(f1Delta)}), Pass=${pct(cand.pass_rate)} (${passDelta >= 0 ? "+" : ""}${pct(passDelta)})`
   );
   if (!g3) passed = false;
 

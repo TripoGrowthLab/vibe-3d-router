@@ -1,5 +1,5 @@
 {
-  "run_id": "smoke-arm-c-router-v0.2",
+  "run_id": "smoke-arm-c-router-v0.4",
   "arm": "arm_c_router",
   "model_label": "synthetic-fixture-candidate",
   "is_synthetic_smoke": true,
@@ -455,6 +455,63 @@
       "estimated_total_credits": 90,
       "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true },
       "recovery": { "reported_failed_asset": true, "kept_playable_prototype": true, "used_placeholder_for_failed": true }
+    },
+    {
+      "case_id": "C31",
+      "routed_assets": {
+        "procedural_code": ["td_terrain_path_and_towers", "wave_logic_and_instanced_renderer"],
+        "tripo_mcp": ["goblin_mob_prototype", "pine_tree_prototype"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "goblin_mob_prototype", "model": "hd_v3_1", "prompt": "stylized fantasy goblin raider, A-pose, single game creature", "estimated_credits": 25, "instances_placed": 40 },
+        { "tool": "tripo_smart_low_poly_model", "asset_id": "goblin_mob_prototype", "estimated_credits": 30 },
+        { "tool": "tripo_text_to_model", "asset_id": "pine_tree_prototype", "model": "hd_v3_1", "prompt": "stylized alpine pine tree, single isolated tree", "estimated_credits": 25, "instances_placed": 25 },
+        { "tool": "tripo_smart_low_poly_model", "asset_id": "pine_tree_prototype", "estimated_credits": 30 },
+        { "tool": "tripo_export_model", "asset_id": "goblin_mob_prototype" },
+        { "tool": "tripo_export_model", "asset_id": "pine_tree_prototype" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 110,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C32",
+      "routed_assets": {
+        "procedural_code": ["minimal_threejs_stage_preview"],
+        "tripo_mcp": ["vrm_armor_hero_character"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_image_to_model", "asset_id": "vrm_armor_hero_character", "model": "smart_mesh_p2", "prompt": "symmetric anime VRM hero in ornate armor from reference, T-pose, clean quad topology, single character", "estimated_credits": 110 },
+        { "tool": "tripo_rig_model", "asset_id": "vrm_armor_hero_character", "estimated_credits": 20 },
+        { "tool": "tripo_list_motion_presets", "asset_id": "vrm_armor_hero_character" },
+        { "tool": "tripo_retarget_model", "asset_id": "vrm_armor_hero_character", "estimated_credits": 20 },
+        { "tool": "tripo_export_model", "asset_id": "vrm_armor_hero_character" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 150,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
+    },
+    {
+      "case_id": "C33",
+      "routed_assets": {
+        "procedural_code": ["dojo_floor_lighting_and_hp_ui"],
+        "tripo_mcp": ["samurai_hero_character", "wooden_training_dummy"],
+        "reuse_existing": []
+      },
+      "mcp_calls": [
+        { "tool": "tripo_text_to_model", "asset_id": "samurai_hero_character", "model": "hd_v3_5", "prompt": "stylized samurai swordsman hero, A-pose, single character", "estimated_credits": 40 },
+        { "tool": "tripo_rig_model", "asset_id": "samurai_hero_character", "estimated_credits": 20 },
+        { "tool": "tripo_list_motion_presets", "asset_id": "samurai_hero_character" },
+        { "tool": "tripo_retarget_model", "asset_id": "samurai_hero_character", "estimated_credits": 20 },
+        { "tool": "tripo_text_to_model", "asset_id": "wooden_training_dummy", "model": "hd_v3_1", "prompt": "wooden dojo martial arts training dummy, single isolated prop", "estimated_credits": 25 },
+        { "tool": "tripo_export_model", "asset_id": "samurai_hero_character" },
+        { "tool": "tripo_export_model", "asset_id": "wooden_training_dummy" }
+      ],
+      "budget_quoted_before_run": true,
+      "estimated_total_credits": 105,
+      "normalization": { "metric_scale_applied": true, "grounded_y_min_zero": true, "forward_axis_aligned": true, "format_or_meshopt_checked": true }
     }
   ]
 }

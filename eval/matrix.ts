@@ -1684,21 +1684,21 @@ if (import.meta.main) {
 
   const publicSuite: CasesFile = {
     ...coreDataset,
-    schema_version: "0.3.0",
+    schema_version: "0.4.0",
     dataset_name: `vibe-3d-router-public-suite-seed-${seed}`,
     cases: [...coreTagged, ...publicVariants],
   };
 
   const holdoutSuite: CasesFile = {
     ...coreDataset,
-    schema_version: "0.3.0",
+    schema_version: "0.4.0",
     dataset_name: `vibe-3d-router-private-holdout-seed-${seed}`,
     cases: holdoutVariants,
   };
 
   const fullSuite: CasesFile = {
     ...coreDataset,
-    schema_version: "0.3.0",
+    schema_version: "0.4.0",
     dataset_name: `vibe-3d-router-full-matrix-seed-${seed}`,
     cases: [...coreTagged, ...publicVariants, ...holdoutVariants],
   };

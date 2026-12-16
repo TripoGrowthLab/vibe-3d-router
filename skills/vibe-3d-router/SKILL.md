@@ -2,12 +2,12 @@
 name: vibe-3d-router
 description: >
   Decide which 3D project elements to build procedurally in code vs generate with Tripo Studio MCP,
-  pick cost-effective models within account entitlements (including Basic HD v2.5 export limits),
-  enforce single-subject prompts and complete export/animation chains, and normalize imported assets
-  with graceful fallback. Use alongside tripo-studio-mcp whenever building a 3D game, interactive web
-  showcase, Blender/UE/Unity scene, or 3D-printable model from a user brief.
+  match model families and poly budgets (HD v3.5/v3.1 vs Retopo/Smart Low-Poly vs Smart Mesh P2 vs Basic HD v2.5)
+  to each use case and account tier, enforce single-subject prompts and complete export/animation chains,
+  and normalize imported assets with graceful fallback. Use alongside tripo-studio-mcp whenever building a
+  3D game, interactive web showcase, Blender/UE/Unity scene, or 3D-printable model from a user brief.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Vibe 3D Router
@@ -47,9 +47,14 @@ Always verify account entitlements against `tripo-studio-mcp/references/credit-r
 - **Explicit `basic` tier (hard constraint — generation + export)**:
   - On MCP, `basic` has **no free trials**, **cannot use `smart_mesh_p2` (100 cr)**, `tripo_multiview_to_model`, or `tripo_segment_model`.
   - **Export gate**: `basic` accounts can **only export `hd_v2_5`** (up to 15 models/month). Whenever an explicit `basic` user needs downloadable files (GLB/FBX/STL) for Three.js, Blender, Unity, or a slicer, **pin generation to `hd_v2_5` (15 cr base + 10 cr 2K texture = 25 cr)** and include explicit `tripo_export_model` calls plus a monthly quota check. Never pick `hd_v3_5` or `hd_v3_1` for an explicit `basic` user who needs exported files.
-- **Paid tiers (`Starter` / `Pro` / `Advanced` / `Max`) & unspecified tier**:
-  - **Default hero model**: **`hd_v3_5`** (30 cr base) for characters, creatures, vehicles, anatomical exhibits, and 3D-printable figurines. Do **not** default to `smart_mesh_p2` (100 cr) unless the user explicitly demands quad-retopo P2 topology and budget comfortably allows it (when they do on a paid tier with sufficient budget, honor `smart_mesh_p2`—never mechanically ban P2).
-  - **Supporting foreground props**: **`hd_v3_1`** (15 cr base) when keeping visual cohesion with hero assets at lower credit spend.
+- **Paid tiers (`Starter` / `Pro` / `Advanced` / `Max`) & unspecified tier — pick the right model family & poly budget**:
+
+  | Use Case | Model & Poly Strategy | Reference Credits (incl. 2K tex) | Why |
+  | --- | --- | --- | --- |
+  | **Vibe-coding prototypes (1–3 desktop heroes), 3D printing, high-detail exhibits (anatomy/statues/showcases)** | **`hd_v3_5`** (30 cr) for heroes; **`hd_v3_1`** (15 cr) for supporting foreground props | **40 cr** / **25 cr** | Highest silhouette/surface fidelity per credit; 1–3 Meshopt-compressed heroes run smoothly at 60 FPS on desktop WebGL/engines. |
+  | **Mobile WebGL, mini-games (`< 5 MB` bundle), or high-instance assets (`>= 10` on-screen copies: 30 trees, enemy swarms)** | **`hd_v3_1` / `hd_v3_5` + Retopology** (`triangle` +5 cr / `quad` +10 cr) or **`tripo_smart_low_poly_model`** (+30 cr, paid tier); or **`smart_mesh_p1`** (35 cr, ≤ 20K tris, ~2s) for fast low-poly props | **30–45 cr** (Retopo / P1) · **55–70 cr** (Smart Low-Poly) | Raw HD meshes can exceed 100k–2M tris and choke mobile GPUs or large `InstancedMesh` batches; cap per-instance meshes to **5k–15k tris** at half the cost of P2. |
+  | **Production real-time game/VRM characters with heavy deformation (joints/facial/hair physics), strict `symmetry` hard-surface mechs/vehicles, or DCC-editable quad topology (Blender/Maya/ZBrush)** | **`smart_mesh_p2`** (100 cr base, ≤ 50K tris / 25K native quads, ~10s; only model supporting `symmetry`) — **proactively select on paid tiers when budget comfortably allows** (`>= 150 cr` headroom for the hero) or when explicitly requested | **110–120 cr** (2K / 4K) | Native quad-dominant edge flow prevents rigging/deformation tearing and eliminates manual retopo in DCC pipelines. **Never** pick P2 for 3D printing, static exhibits, tight-budget prototypes, or `basic` accounts. |
+
   - **Textures default ON**: For games, web showcases, and VFX within normal budget, **keep 2K texture enabled (+10 cr)** so hero assets ship ready-to-render instead of flat-shaded untextured clay. Disable textures *only* when the user asks for untextured sculpts/printing, medical schematic shading, or under an extreme credit squeeze where textures would breach the cap.
   - **Always plan `tripo_export_model`**: Every generated or edited asset intended for a local engine, browser, or slicer must include an explicit `tripo_export_model` call in the plan (0 credits, subject to plan quota). Never leave export ambiguous.
 - **Pre-flight batch quote vs execution gate**:
@@ -61,7 +66,8 @@ Always verify account entitlements against `tripo-studio-mcp/references/credit-r
 - **Single isolated subject only**: Prompts passed to Tripo must describe **one standalone object**. Never include `full scene`, `entire city/room/street/level`, or `with background/floor/pedestal/plinth/terrain/on level ground`.
 - **Character pose**: Every humanoid or animatable character generation—including `tripo_image_to_model` when a guiding prompt is supported—must specify **`A-pose`** or **`T-pose`** (or `neutral standing pose`, arms clear of torso/cloak) so rigging and animation do not deform.
 - **Match the downstream workflow chain** (use exact tool names; do not fabricate balance/refund tools):
-  - **Animated / playable character** (walk/run/jump/dance/combat/special-move) → `generate` → `tripo_rig_model` → `tripo_list_motion_presets` (for preset clips) → `tripo_retarget_model` → `tripo_export_model` (baked mesh + `animations`).
+  - **Animated / playable character** (walk/run/jump/dance/combat/special-move) → `generate` (`hd_v3_5` for prototypes/tight budgets; `smart_mesh_p2` with `symmetry` on paid tiers with comfortable budget when production VRM/DCC quad topology or strict symmetry is needed) → `tripo_rig_model` → `tripo_list_motion_presets` (for preset clips) → `tripo_retarget_model` → `tripo_export_model` (baked mesh + `animations`).
+  - **Mobile WebGL / mini-game / high-instance-count asset (`>= 10` on-screen copies)** → `hd_v3_1` / `hd_v3_5` → `tripo_smart_low_poly_model` (or triangle/quad retopology add-on; on `basic`, `hd_v2_5` + local `gltf-transform simplify`) → `tripo_export_model` (Meshopt GLB), targeting `<= 5k–15k` triangles per instanced mesh.
   - **Selective part retexture / edit on an existing Studio `model_id` (0 regeneration)** → `tripo_segment_model` (if unsegmented) → `tripo_get_model_asset` (inspect exact `part_names`) → `tripo_texture_model` (scoped to `part_names`) → `tripo_export_model`. Never call `tripo_text_to_model` or `tripo_image_to_model` to recreate an existing model.
   - **Local white-mesh import → texture / rig / animate → DCC export (0 regeneration)** → `tripo_create_model_upload_grant` → HTTP PUT raw bytes → `tripo_import_model` → `tripo_texture_model` → `tripo_rig_model` → `tripo_list_motion_presets` → `tripo_retarget_model` → `tripo_export_model` (`fbx` with `fbx_preset: blender` & `texture_packaging: embedded` for Blender). Never discard the user's local mesh to regenerate from scratch.
   - **Single concept image needing accurate 4-sided vehicle/product silhouette** (paid tier) → `tripo_generate_multiview_images` (verify direction mapping via `tripo_get_image_asset`) → `tripo_multiview_to_model` → `tripo_export_model` (e.g., GLB + USDZ for web/iOS AR).

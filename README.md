@@ -6,7 +6,7 @@
 > - **Museum Explainer 2.0**: [Tyrannosaurus rex Fossil Skull — Split Curtain & Clay Geometry Compare](https://astra-trex-explainer.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-trex-explainer))
 > - **Anatomy Explainer**: [Human Heart & Brain 3D Exploded Explainer](https://astra-heart-explainer.tripo.page) ([source](https://github.com/TripoGrowthLab/astra-heart-explainer))
 
-An open-source Agent Skill (`vibe-3d-router`) and **scalable blinded eval harness (v0.3: 30 core seeds → 150-case parametric matrix + live Mock Tripo MCP Server + multi-model runner)** designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
+An open-source Agent Skill (`vibe-3d-router` **`v0.4.0`**) and **scalable blinded eval harness (33 core seeds → 153-case parametric matrix + live Mock Tripo MCP Server + multi-model runner)** designed to pair with [**Tripo Studio MCP**](https://github.com/Tripo-Developer/Tripo-Studio-MCP) in **GPT-6.3 Astra / Codex**, **Claude Code**, **Cursor**, and other MCP-compatible coding agents.
 
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
@@ -16,10 +16,19 @@ An open-source Agent Skill (`vibe-3d-router`) and **scalable blinded eval harnes
 
 When developers connect Tripo Studio MCP to a coding agent like **GPT-6.3 Astra** and ask it to build a 3D game, interactive showcase, or 3D-printable model, the official MCP skill handles *how* to call the API—but leaves four failure modes wide open:
 
-1. **Costly model overkill**: Defaulting to `Smart Mesh P2` (100 credits) when `HD v3.5` (30 cr) + 2K texture (10 cr) delivers equal or better results at nearly half the cost.
-2. **Account-tier export traps**: Generating `HD v3.5` / `v3.1` on a `Basic` account even though Basic only supports exporting `HD v2.5` (15 models/month).
+1. **Mismatched model & poly-budget selection**: Either burning 100 cr on `Smart Mesh P2` for static exhibits / 3D prints / tight prototypes, *or* dropping raw multi-hundred-thousand-triangle HD meshes into mobile WebGL / 40-instance enemy swarms without Retopo / Smart Low-Poly, *or* failing to pick `Smart Mesh P2` when production VRM/DCC quad deformation and `symmetry` truly need it.
+2. **Account-tier export traps**: Generating `HD v3.5` / `v3.1` on an explicit `Basic` account even though Basic only supports exporting `HD v2.5` (15 models/month)—or defensively downgrading unspecified/paid accounts to `HD v2.5`.
 3. **Unriggable character prompts**: Generating characters in arbitrary poses or with floor/scenery bleed, breaking downstream rigging and animation.
 4. **Broken scene integration**: Dropping raw GLBs into Three.js or Blender without metric scaling, `y_min = 0` grounding, consistent `+Z` facing, `MeshoptDecoder`, or failure fallbacks.
+
+### Model & Poly-Budget Decision Matrix (`v0.4.0`)
+
+| Scenario | Recommended Tripo Route | Est. Credits (incl. 2K tex) |
+| :--- | :--- | :---: |
+| **Desktop WebGL / PC prototypes (1–3 heroes), 3D prints, high-detail exhibits** | `HD v3.5` (heroes) / `HD v3.1` (supporting props) + Meshopt GLB | **40 cr** / **25 cr** |
+| **Mobile WebGL, mini-games (`< 5 MB`), high-instance props (`>= 10` on-screen copies)** | `HD v3.1 / v3.5` + **Retopology (+5/+10 cr)** or **`Smart Low-Poly` (+30 cr)**; or `Smart Mesh P1` (≤ 20K tris) → target **5k–15k tris** | **30–45 cr** · **55–70 cr** |
+| **Production real-time game / VRM animated heroes, strict `symmetry` mechs, DCC-editable quad meshes** | **`Smart Mesh P2`** (≤ 50K tris / 25K native quads, `symmetry`, paid tiers with comfortable budget) | **110–120 cr** |
+| **Explicit `Basic` free tier (export required)** | **`HD v2.5`** (15 exports/month) + local `gltf-transform simplify` if poly reduction is needed | **25 cr** |
 
 ```mermaid
 flowchart TB
@@ -90,13 +99,13 @@ skills/
       normalization-checklist.md             # Three.js / Blender / 3D Print normalization code & checks
       chatgpt-prompt-snippet.md              # Drop-in compact prompt for ChatGPT / landing pages
 eval/
-  cases.json                                 # 30 hand-crafted core seed briefs (8 quadrants)
-  matrix.ts                                  # Parametric matrix generator (30 -> 150 cases + Public/Holdout split)
+  cases.json                                 # 33 hand-crafted core seed briefs (8 quadrants, v0.4)
+  matrix.ts                                  # Parametric matrix generator (33 -> 153 cases + Public/Holdout split)
   mock-tripo-mcp.ts                          # Zero-dependency stdio Mock Tripo Studio MCP Server (20 tools + trace)
   runner.ts                                  # Automated multi-model concurrent runner (codex / claude / dry-run)
   score.ts                                   # Bun deterministic scorer & promotion-gate CLI
   rubric.md                                  # Cross-vendor swap-tested blind judge protocol
-  generated/public-suite.json                # 79-case public benchmark bundle (30 core + 49 matrix)
+  generated/public-suite.json                # 82-case public benchmark bundle (33 core + 49 matrix)
   fixtures/                                  # Synthetic smoke fixtures for scorer self-checks
   README.md                                  # Eval harness guide and scaling workflow
 ```
@@ -104,7 +113,7 @@ eval/
 ### Run the Eval Harness
 
 ```bash
-# Validate core (30) and public matrix (79) for zero blinding leaks
+# Validate core (33) and public matrix (82) for zero blinding leaks
 bun eval/score.ts --validate
 bun eval/score.ts --validate --cases eval/generated/public-suite.json
 
